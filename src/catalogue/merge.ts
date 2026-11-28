@@ -1,5 +1,10 @@
 import { normalizeText } from './normalize'
-import type { OwnerOverride, OwnerProduct, Product, SeedProduct } from './types'
+import type { OwnerOverride, OwnerProduct, Preference, Product, SeedProduct } from './types'
+
+/** Automatically learned aliases are not changes the owner made on purpose. */
+function isExplicitChange(override: OwnerOverride): boolean {
+  return !(override.kind === 'aliasAdd' && override.learned)
+}
 
 function applyAlias(
   product: Product,
@@ -47,12 +52,14 @@ function applyOverrides(product: Product, overrides: readonly OwnerOverride[]): 
 /**
  * Builds the catalogue the app uses. Owner values win. The inputs are not
  * changed, and the result must never be written back to the seed store.
- * Retired items are left out unless the owner has changed them.
+ * Retired items are left out unless the owner explicitly changed or selected
+ * them. Preferences record selections only, never what was merely offered.
  */
 export function mergeCatalogue(
   seed: readonly SeedProduct[],
   ownerProducts: readonly OwnerProduct[],
   overrides: readonly OwnerOverride[],
+  preferences: readonly Preference[],
 ): Product[] {
   const byProduct = new Map<string, OwnerOverride[]>()
   for (const override of overrides) {
@@ -64,13 +71,16 @@ export function mergeCatalogue(
   const catalogue: Product[] = []
   for (const source of [...seed, ...ownerProducts]) {
     const own = byProduct.get(source.id) ?? []
-    if (source.retired && own.length === 0) continue
+    const selected = preferences.filter((preference) => preference.productId === source.id)
+    if (source.retired && selected.length === 0 && !own.some(isExplicitChange)) continue
 
     const product: Product = structuredClone(source)
+    // Learned aliases still apply to a product that is available.
     applyOverrides(product, own)
     product.variants = product.variants.filter(
       (variant) =>
         !variant.retired ||
+        selected.some((preference) => preference.variantId === variant.id) ||
         own.some((override) => override.kind === 'price' && override.variantId === variant.id),
     )
     if (product.variants.length > 0) catalogue.push(product)

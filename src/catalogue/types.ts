@@ -39,7 +39,13 @@ export interface OwnerProduct extends Product {
 }
 
 export type OverrideChange =
-  | { kind: 'aliasAdd'; lang: LangCode; text: string }
+  | {
+      kind: 'aliasAdd'
+      lang: LangCode
+      text: string
+      /** Saved automatically after a selection, so not an explicit owner change. */
+      learned?: boolean
+    }
   | { kind: 'aliasHide'; lang: LangCode; text: string }
   | { kind: 'name'; lang: LangCode | null; value: string }
   | { kind: 'price'; variantId: string; pricePaise: number }

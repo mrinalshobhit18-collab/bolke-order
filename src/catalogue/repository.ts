@@ -85,14 +85,15 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
   const now = options.now ?? (() => Date.now())
   const newId = options.newId ?? (() => `user-${crypto.randomUUID()}`)
 
-  const catalogueStores = [db.seedProducts, db.ownerProducts, db.ownerOverrides]
+  const catalogueStores = [db.seedProducts, db.ownerProducts, db.ownerOverrides, db.preferences]
 
   /** Call inside a transaction that includes `catalogueStores`. */
   async function loadCatalogue(): Promise<Product[]> {
     const seed = await db.seedProducts.toArray()
     const owned = await db.ownerProducts.toArray()
     const overrides = await db.ownerOverrides.toArray()
-    return mergeCatalogue(seed, owned, overrides)
+    const preferences = await db.preferences.toArray()
+    return mergeCatalogue(seed, owned, overrides, preferences)
   }
 
   async function saveOverride(productId: string, change: OverrideChange): Promise<void> {
@@ -131,7 +132,7 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
 
     /** Read-only: it never saves a preference or an alias. */
     findByAlias(query: LookupQuery): Promise<LookupResult> {
-      return db.transaction('r', [...catalogueStores, db.preferences], async () => {
+      return db.transaction('r', catalogueStores, async () => {
         const catalogue = await loadCatalogue()
         const preferences = await db.preferences
           .where('phrase')
@@ -227,7 +228,7 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
      * learning it cannot hide the other choices next time.
      */
     recordSelection({ query, lang, chosen, offered }: SelectionInput): Promise<void> {
-      return db.transaction('rw', [...catalogueStores, db.preferences], async () => {
+      return db.transaction('rw', catalogueStores, async () => {
         const phrase = assertText(query.phrase)
         const isChosen = (item: ItemRef) =>
           item.productId === chosen.productId && item.variantId === chosen.variantId
@@ -253,9 +254,22 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
         })
 
         for (const product of products.values()) {
-          if (!matchesPhrase(product, phrase)) {
-            await saveOverride(product.id, { kind: 'aliasAdd', lang, text: query.phrase.trim() })
+          if (matchesPhrase(product, phrase)) continue
+          const change: OverrideChange = {
+            kind: 'aliasAdd',
+            lang,
+            text: query.phrase.trim(),
+            learned: true,
           }
+          // An existing record is the owner's own decision (a hidden alias).
+          // Only selecting the product may replace it.
+          if (
+            product.id !== chosen.productId &&
+            (await db.ownerOverrides.get(overrideKey(product.id, change)))
+          ) {
+            continue
+          }
+          await saveOverride(product.id, change)
         }
       })
     },

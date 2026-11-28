@@ -23,11 +23,11 @@ const overrides: OwnerOverride[] = [
 
 describe('mergeCatalogue', () => {
   it('equals the defaults when there is no owner data', () => {
-    expect(mergeCatalogue(SEED_PRODUCTS, [], [])).toEqual(SEED_PRODUCTS)
+    expect(mergeCatalogue(SEED_PRODUCTS, [], [], [])).toEqual(SEED_PRODUCTS)
   })
 
   it('applies owner prices, names, aliases and variants', () => {
-    const sugar = mergeCatalogue(SEED_PRODUCTS, [], overrides).find((p) => p.id === 'sugar')
+    const sugar = mergeCatalogue(SEED_PRODUCTS, [], overrides, []).find((p) => p.id === 'sugar')
     expect(sugar?.variants.map((v) => [v.id, v.pricePaise])).toEqual([
       ['sugar--1kg', 4800],
       ['user-500g', 2500],
@@ -37,14 +37,14 @@ describe('mergeCatalogue', () => {
   })
 
   it('keeps a hidden alias hidden', () => {
-    const sugar = mergeCatalogue(SEED_PRODUCTS, [], overrides).find((p) => p.id === 'sugar')
+    const sugar = mergeCatalogue(SEED_PRODUCTS, [], overrides, []).find((p) => p.id === 'sugar')
     expect(sugar && matchesPhrase(sugar, 'shakkar')).toBe(false)
   })
 
   it('does not change its inputs', () => {
     const seed = structuredClone([...SEED_PRODUCTS])
     const changes = structuredClone(overrides)
-    mergeCatalogue(seed, [], changes)
+    mergeCatalogue(seed, [], changes, [])
     expect(seed).toEqual(SEED_PRODUCTS)
     expect(changes).toEqual(overrides)
   })
