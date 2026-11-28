@@ -1,0 +1,42 @@
+{
+  "name": "no-match",
+  "lang": "hi",
+  "text": "ek agarbatti",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ek agarbatti",
+        "phrase": "agarbatti",
+        "quantity": 1,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "agarbatti",
+        "measure": null,
+        "count": 1,
+        "countUnit": null,
+        "status": "none",
+        "variantIds": [],
+        "confirmReasons": [
+          "not_unique"
+        ]
+      }
+    ]
+  }
+}

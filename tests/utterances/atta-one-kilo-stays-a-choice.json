@@ -1,0 +1,49 @@
+{
+  "name": "atta-one-kilo-stays-a-choice",
+  "lang": "hi",
+  "text": "ek kilo atta",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ek kilo atta",
+        "phrase": "atta",
+        "quantity": 1,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "atta",
+        "measure": {
+          "value": 1,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "needs_choice",
+        "variantIds": [
+          "aashirvaad-atta--5kg",
+          "atta-loose--1kg"
+        ],
+        "confirmReasons": [
+          "not_unique"
+        ],
+        "reason": "no_preference"
+      }
+    ]
+  }
+}

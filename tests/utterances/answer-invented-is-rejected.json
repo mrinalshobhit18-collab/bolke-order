@@ -1,0 +1,13 @@
+{
+  "name": "answer-invented-is-rejected",
+  "lang": "hi",
+  "text": "Gandhi Nagar wale",
+  "modelResponse": {
+    "intent": "answer",
+    "items": [],
+    "customer": { "name": null, "phone": null },
+    "answer": { "text": "Station Road", "yes_no": null },
+    "removal_reason": null
+  },
+  "expected": { "error": "invalid_response", "intent": "answer", "items": [] }
+}

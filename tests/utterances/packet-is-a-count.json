@@ -1,0 +1,42 @@
+{
+  "name": "packet-is-a-count",
+  "lang": "hi",
+  "text": "do packet Parle-G",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "do packet Parle-G",
+        "phrase": "Parle-G",
+        "quantity": 2,
+        "unit": "packet",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "Parle-G",
+        "measure": null,
+        "count": 2,
+        "countUnit": "packet",
+        "status": "unique",
+        "variantIds": [
+          "parle-g--1packet"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

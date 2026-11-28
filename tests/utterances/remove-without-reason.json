@@ -1,0 +1,43 @@
+{
+  "name": "remove-without-reason",
+  "lang": "hi",
+  "text": "Parle-G hata do",
+  "modelResponse": {
+    "intent": "remove_item",
+    "items": [
+      {
+        "spoken_text": "Parle-G",
+        "phrase": "Parle-G",
+        "quantity": null,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "remove_item",
+    "items": [
+      {
+        "phrase": "Parle-G",
+        "measure": null,
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "parle-g--1packet"
+        ],
+        "confirmReasons": []
+      }
+    ],
+    "removalReasonHint": null
+  }
+}

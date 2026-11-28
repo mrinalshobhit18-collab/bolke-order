@@ -1,0 +1,40 @@
+{
+  "name": "multi-piece-pack-six-pieces",
+  "lang": "hi",
+  "text": "chhe piece pencil",
+  "ownerProducts": [
+    { "name": "Pencil", "lang": "hi", "pricePaise": 3000, "packSize": 6, "unit": "piece", "saleType": "pack" }
+  ],
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "chhe piece pencil",
+        "phrase": "pencil",
+        "quantity": 6,
+        "unit": "piece",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": { "name": null, "phone": null },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "pencil",
+        "measure": null,
+        "count": 6,
+        "countUnit": "piece",
+        "status": "unique",
+        "variantIds": ["owner:Pencil"],
+        "confirmReasons": ["unclear_quantity"]
+      }
+    ]
+  }
+}

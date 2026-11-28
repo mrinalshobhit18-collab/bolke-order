@@ -1,0 +1,39 @@
+{
+  "name": "new-product",
+  "lang": "hi",
+  "text": "naya item, Vim bar, das rupaye",
+  "modelResponse": {
+    "intent": "new_product",
+    "items": [
+      {
+        "spoken_text": "Vim bar, das rupaye",
+        "phrase": "Vim bar",
+        "quantity": null,
+        "unit": null,
+        "count": null,
+        "price_rupees": 10,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "new_product",
+    "items": [
+      {
+        "phrase": "Vim bar",
+        "measure": null,
+        "count": null,
+        "countUnit": null,
+        "pricePaise": 1000
+      }
+    ],
+    "unresolved": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "answer-choice",
+  "lang": "hi",
+  "text": "Gold",
+  "modelResponse": {
+    "intent": "answer",
+    "items": [],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": {
+      "text": "Gold",
+      "yes_no": null
+    },
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "answer",
+    "items": [],
+    "answer": {
+      "text": "Gold",
+      "yesNo": null
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "answer-translated-is-rejected",
+  "lang": "hi",
+  "text": "हाँ",
+  "modelResponse": {
+    "intent": "answer",
+    "items": [],
+    "customer": { "name": null, "phone": null },
+    "answer": { "text": "yes", "yes_no": "yes" },
+    "removal_reason": null
+  },
+  "expected": { "error": "invalid_response", "intent": "answer", "items": [] }
+}

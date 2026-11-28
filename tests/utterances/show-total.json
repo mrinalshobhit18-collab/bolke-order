@@ -1,0 +1,19 @@
+{
+  "name": "show-total",
+  "lang": "hi",
+  "text": "total batao",
+  "modelResponse": {
+    "intent": "show_total",
+    "items": [],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "show_total",
+    "items": []
+  }
+}

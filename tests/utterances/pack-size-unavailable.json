@@ -1,0 +1,48 @@
+{
+  "name": "pack-size-unavailable",
+  "lang": "hi",
+  "text": "500 gram haldi",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "500 gram haldi",
+        "phrase": "haldi",
+        "quantity": 500,
+        "unit": "g",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "haldi",
+        "measure": {
+          "value": 500,
+          "unit": "g"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "needs_choice",
+        "variantIds": [
+          "turmeric-powder--100g"
+        ],
+        "confirmReasons": [
+          "not_unique"
+        ],
+        "reason": "size_unavailable"
+      }
+    ]
+  }
+}

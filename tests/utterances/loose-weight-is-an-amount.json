@@ -1,0 +1,45 @@
+{
+  "name": "loose-weight-is-an-amount",
+  "lang": "hi",
+  "text": "do kilo chini",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "do kilo chini",
+        "phrase": "chini",
+        "quantity": 2,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "chini",
+        "measure": {
+          "value": 2,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

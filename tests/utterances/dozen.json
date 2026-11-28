@@ -1,0 +1,42 @@
+{
+  "name": "dozen",
+  "lang": "hi",
+  "text": "ek darjan machis",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ek darjan machis",
+        "phrase": "machis",
+        "quantity": 1,
+        "unit": "dozen",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "machis",
+        "measure": null,
+        "count": 12,
+        "countUnit": "piece",
+        "status": "unique",
+        "variantIds": [
+          "matchbox--1piece"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

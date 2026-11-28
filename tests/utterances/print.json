@@ -1,0 +1,19 @@
+{
+  "name": "print",
+  "lang": "hi",
+  "text": "print karo",
+  "modelResponse": {
+    "intent": "print",
+    "items": [],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "print",
+    "items": []
+  }
+}

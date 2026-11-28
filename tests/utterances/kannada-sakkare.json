@@ -1,0 +1,45 @@
+{
+  "name": "kannada-sakkare",
+  "lang": "kn",
+  "text": "ondu kilo sakkare",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ondu kilo sakkare",
+        "phrase": "sakkare",
+        "quantity": 1,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "sakkare",
+        "measure": {
+          "value": 1,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

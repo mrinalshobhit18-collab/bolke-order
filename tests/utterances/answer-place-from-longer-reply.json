@@ -1,0 +1,17 @@
+{
+  "name": "answer-place-from-longer-reply",
+  "lang": "hi",
+  "text": "Station Road wale",
+  "modelResponse": {
+    "intent": "answer",
+    "items": [],
+    "customer": { "name": null, "phone": null },
+    "answer": { "text": "Station Road", "yes_no": null },
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "answer",
+    "items": [],
+    "answer": { "text": "Station Road", "yesNo": null }
+  }
+}

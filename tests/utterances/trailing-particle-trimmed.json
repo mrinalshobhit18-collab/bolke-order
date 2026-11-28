@@ -1,0 +1,49 @@
+{
+  "name": "trailing-particle-trimmed",
+  "lang": "hi",
+  "text": "ek Safola wala",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ek Safola wala",
+        "phrase": "Safola wala",
+        "quantity": 1,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "Safola",
+        "measure": null,
+        "count": 1,
+        "countUnit": null,
+        "status": "needs_choice",
+        "variantIds": [
+          "safola-gold--1l",
+          "safola-gold--2l",
+          "safola-gold--5l",
+          "safola-total--1l",
+          "safola-total--2l"
+        ],
+        "confirmReasons": [
+          "not_unique"
+        ],
+        "reason": "no_preference"
+      }
+    ]
+  }
+}

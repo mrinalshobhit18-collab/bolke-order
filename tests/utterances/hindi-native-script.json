@@ -1,0 +1,66 @@
+{
+  "name": "hindi-native-script",
+  "lang": "hi",
+  "text": "एक किलो चीनी, दो पारले-जी",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "एक किलो चीनी",
+        "phrase": "चीनी",
+        "quantity": 1,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      },
+      {
+        "spoken_text": "दो पारले-जी",
+        "phrase": "पारले-जी",
+        "quantity": 2,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "चीनी",
+        "measure": {
+          "value": 1,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": []
+      },
+      {
+        "phrase": "पारले-जी",
+        "measure": null,
+        "count": 2,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "parle-g--1packet"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "change-quantity",
+  "lang": "hi",
+  "text": "chini do kilo karo",
+  "modelResponse": {
+    "intent": "change_quantity",
+    "items": [
+      {
+        "spoken_text": "chini do kilo",
+        "phrase": "chini",
+        "quantity": 2,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "change_quantity",
+    "items": [
+      {
+        "phrase": "chini",
+        "measure": {
+          "value": 2,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

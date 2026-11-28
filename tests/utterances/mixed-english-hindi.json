@@ -1,0 +1,66 @@
+{
+  "name": "mixed-english-hindi",
+  "lang": "hi",
+  "text": "two Maggi aur aadha kilo cheeni",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "two Maggi",
+        "phrase": "Maggi",
+        "quantity": 2,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      },
+      {
+        "spoken_text": "aadha kilo cheeni",
+        "phrase": "cheeni",
+        "quantity": 0.5,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "Maggi",
+        "measure": null,
+        "count": 2,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "maggi--70g"
+        ],
+        "confirmReasons": []
+      },
+      {
+        "phrase": "cheeni",
+        "measure": {
+          "value": 0.5,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

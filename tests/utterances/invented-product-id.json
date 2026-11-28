@@ -1,0 +1,42 @@
+{
+  "name": "invented-product-id",
+  "lang": "hi",
+  "text": "ek vim bar",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ek vim bar",
+        "phrase": "vim bar",
+        "quantity": 1,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": "vim-bar",
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "vim bar",
+        "measure": null,
+        "count": 1,
+        "countUnit": null,
+        "status": "none",
+        "variantIds": [],
+        "confirmReasons": [
+          "not_unique"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "parser-only-match-asks",
+  "lang": "hi",
+  "text": "do peela biscuit",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "do peela biscuit",
+        "phrase": "peela biscuit",
+        "quantity": 2,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": "parle-g",
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "peela biscuit",
+        "measure": null,
+        "count": 2,
+        "countUnit": null,
+        "status": "needs_confirmation",
+        "variantIds": [
+          "parle-g--1packet"
+        ],
+        "confirmReasons": [
+          "not_unique"
+        ],
+        "reason": "unverified_match"
+      }
+    ]
+  }
+}

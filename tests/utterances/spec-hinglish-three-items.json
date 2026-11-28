@@ -1,0 +1,94 @@
+{
+  "name": "spec-hinglish-three-items",
+  "lang": "hi",
+  "text": "ek kilo chini, do Parle-G, Safola do litre wala",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ek kilo chini",
+        "phrase": "chini",
+        "quantity": 1,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": "sugar",
+        "confidence": 0.95
+      },
+      {
+        "spoken_text": "do Parle-G",
+        "phrase": "Parle-G",
+        "quantity": 2,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": "parle-g",
+        "confidence": 0.95
+      },
+      {
+        "spoken_text": "Safola do litre wala",
+        "phrase": "Safola",
+        "quantity": 2,
+        "unit": "l",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "chini",
+        "measure": {
+          "value": 1,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": []
+      },
+      {
+        "phrase": "Parle-G",
+        "measure": null,
+        "count": 2,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "parle-g--1packet"
+        ],
+        "confirmReasons": []
+      },
+      {
+        "phrase": "Safola",
+        "measure": {
+          "value": 2,
+          "unit": "l"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "needs_choice",
+        "variantIds": [
+          "safola-gold--2l",
+          "safola-total--2l"
+        ],
+        "confirmReasons": [
+          "not_unique"
+        ],
+        "reason": "no_preference"
+      }
+    ]
+  }
+}

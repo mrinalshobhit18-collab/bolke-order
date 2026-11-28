@@ -1,0 +1,50 @@
+{
+  "name": "remove-with-spoken-reason",
+  "lang": "hi",
+  "text": "galat item hai, Safola hata do",
+  "modelResponse": {
+    "intent": "remove_item",
+    "items": [
+      {
+        "spoken_text": "Safola",
+        "phrase": "Safola",
+        "quantity": null,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": "wrong_product"
+  },
+  "expected": {
+    "intent": "remove_item",
+    "items": [
+      {
+        "phrase": "Safola",
+        "measure": null,
+        "count": null,
+        "countUnit": null,
+        "status": "needs_choice",
+        "variantIds": [
+          "safola-gold--1l",
+          "safola-gold--2l",
+          "safola-gold--5l",
+          "safola-total--1l",
+          "safola-total--2l"
+        ],
+        "confirmReasons": [
+          "not_unique"
+        ],
+        "reason": "no_preference"
+      }
+    ],
+    "removalReasonHint": "wrong_product"
+  }
+}

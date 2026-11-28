@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp-new-customer",
+  "lang": "hi",
+  "text": "WhatsApp bhejo, Sharma ji, 98765 43210",
+  "modelResponse": {
+    "intent": "send_whatsapp",
+    "items": [],
+    "customer": {
+      "name": "Sharma ji",
+      "phone": "98765 43210"
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "send_whatsapp",
+    "items": [],
+    "customer": {
+      "name": "Sharma ji",
+      "phone": "9876543210"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "spec-tamil-mixed",
+  "lang": "ta",
+  "text": "oru kilo sarkarai, rendu Parle-G",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "oru kilo sarkarai",
+        "phrase": "sarkarai",
+        "quantity": 1,
+        "unit": "kg",
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": "sugar",
+        "confidence": 0.95
+      },
+      {
+        "spoken_text": "rendu Parle-G",
+        "phrase": "Parle-G",
+        "quantity": 2,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": "parle-g",
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "sarkarai",
+        "measure": {
+          "value": 1,
+          "unit": "kg"
+        },
+        "count": null,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": []
+      },
+      {
+        "phrase": "Parle-G",
+        "measure": null,
+        "count": 2,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "parle-g--1packet"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  }
+}

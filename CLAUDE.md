@@ -18,7 +18,7 @@ Full spec: @SPEC.md
 ## Rules Claude must follow
 - TypeScript strict mode. Zero `any`.
 - All UI text in src/i18n/<lang>.json. Never hard-code strings.
-- API key lives only in /functions/. Never in src/. Never committed.
+- API keys live only in server functions (/api). Never in src/. Never committed.
 - Speech access only through src/speech/speech.ts. Never call Web Speech API directly.
 - Parser lives in src/parser/parser.ts. All changes need a test in tests/utterances/.
 - After each milestone: run tests, run build, then commit.

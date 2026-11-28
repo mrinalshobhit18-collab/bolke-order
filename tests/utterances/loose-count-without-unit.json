@@ -1,0 +1,44 @@
+{
+  "name": "loose-count-without-unit",
+  "lang": "hi",
+  "text": "do chini",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "do chini",
+        "phrase": "chini",
+        "quantity": 2,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "chini",
+        "measure": null,
+        "count": 2,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "sugar--1kg"
+        ],
+        "confirmReasons": [
+          "unclear_quantity"
+        ]
+      }
+    ]
+  }
+}

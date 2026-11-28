@@ -1,0 +1,26 @@
+{
+  "name": "answer-yes",
+  "lang": "hi",
+  "text": "haan",
+  "modelResponse": {
+    "intent": "answer",
+    "items": [],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": {
+      "text": "haan",
+      "yes_no": "yes"
+    },
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "answer",
+    "items": [],
+    "answer": {
+      "text": "haan",
+      "yesNo": "yes"
+    }
+  }
+}

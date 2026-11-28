@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp-saved-customer",
+  "lang": "hi",
+  "text": "Sharma ji ko bhejo",
+  "modelResponse": {
+    "intent": "send_whatsapp",
+    "items": [],
+    "customer": {
+      "name": "Sharma ji",
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "send_whatsapp",
+    "items": [],
+    "customer": {
+      "name": "Sharma ji",
+      "phone": null
+    }
+  }
+}

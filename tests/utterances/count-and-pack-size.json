@@ -1,0 +1,49 @@
+{
+  "name": "count-and-pack-size",
+  "lang": "hi",
+  "text": "do Safola do litre",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "do Safola do litre",
+        "phrase": "Safola",
+        "quantity": 2,
+        "unit": "l",
+        "count": 2,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "Safola",
+        "measure": {
+          "value": 2,
+          "unit": "l"
+        },
+        "count": 2,
+        "countUnit": null,
+        "status": "needs_choice",
+        "variantIds": [
+          "safola-gold--2l",
+          "safola-total--2l"
+        ],
+        "confirmReasons": [
+          "not_unique"
+        ],
+        "reason": "no_preference"
+      }
+    ]
+  }
+}

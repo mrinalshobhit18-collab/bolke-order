@@ -1,0 +1,19 @@
+{
+  "name": "unknown-chatter",
+  "lang": "hi",
+  "text": "aaj bahut garmi hai",
+  "modelResponse": {
+    "intent": "unknown",
+    "items": [],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "unknown",
+    "items": []
+  }
+}
