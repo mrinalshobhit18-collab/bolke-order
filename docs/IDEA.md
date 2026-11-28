@@ -1,0 +1,14 @@
+The problem: Kirana owners have no quick, reliable way to turn a customer's spoken shopping list into a correct written bill. The owner scribbles items on scrap paper while the customer talks, walks to the shelves, then adds the total by hand. Items get missed, totals get disputed, and the customer goes home with nothing in writing.
+
+Who has it, where and how often: Owners of small kirana shops in towns and semi-urban markets across India, with no computer or billing machine. The setting is a crowded, noisy counter where the owner weighs dal, hands over packets and takes cash at once. It hurts with almost every customer, every day of the week. A busy shop serves over a hundred customers daily, and most call out a list, like "ek kilo chini, do Parle-G" in Lucknow or "oru kilo sarkarai, rendu Parle-G" in Madurai. It peaks twice a day, in the 7 to 10 am and 6 to 9 pm rushes, when three or four customers order at once, and again at every month's start, when families buy monthly ration, and at festivals.
+
+The voice-first product: Bolke Order, a voice notebook for the kirana counter that works in 10 Indian languages plus English. The owner taps the mic once, then:
+1. He says the customer's list in his own language: "ek kilo chini, do Parle-G, Safola do litre wala". The app writes each item with quantity, price and a running total.
+2. If an item is unclear, the app asks aloud, "Safola Gold ya Total?" He says "Gold"; the app updates it and remembers his words.
+3. He says "Parle-G hata do" or "chini do kilo karo". The app removes or changes the item and updates the total.
+4. He says "naya item, Vim bar, das rupaye". The app adds the new product and its price to his shop's list.
+5. He says "total batao". The app reads out the total and shows a shop parchi with shop name, date, items and total.
+6. For a new customer he says "WhatsApp bhejo, Sharma ji" and the number. The app reads it back, saves the customer and opens WhatsApp with the parchi in the customer's language, ready to send. Next time he only says "Sharma ji ko bhejo".
+7. If two saved customers share a name, the app asks, "Station Road wale ya Gandhi Nagar wale?" He says "Station Road", and the parchi goes to the right person.
+
+Why voice comes first: At a kirana counter the order is already spoken. Bolke Order listens to what the owner already says, so speaking is the main way to use it, not a mic button added to a billing app. Owners naturally mix their own language with English brands and numbers. Voice lets one product work from Lucknow to Madurai without typing in a dozen scripts. Without voice there is no product, because nobody stops serving customers to type.

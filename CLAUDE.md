@@ -1,0 +1,25 @@
+# Bolke Order — CLAUDE.md
+
+## What this app does
+A voice-first order-taking PWA for kirana shop owners in India.
+Owner speaks the order in Hindi, Bengali, Tamil or 8 other languages.
+App parses it, shows a card list (the parchi), and lets owner send it
+on WhatsApp or print it.
+
+Full idea: @docs/IDEA.md
+Full spec: @SPEC.md
+
+## Commands
+- npm run dev        → start dev server
+- npm test           → run unit tests
+- npm run build      → production build
+- npm run e2e        → Playwright end-to-end tests
+
+## Rules Claude must follow
+- TypeScript strict mode. Zero `any`.
+- All UI text in src/i18n/<lang>.json. Never hard-code strings.
+- API key lives only in /functions/. Never in src/. Never committed.
+- Speech access only through src/speech/speech.ts. Never call Web Speech API directly.
+- Parser lives in src/parser/parser.ts. All changes need a test in tests/utterances/.
+- After each milestone: run tests, run build, then commit.
+- One feature per session. Use /clear between milestones.
