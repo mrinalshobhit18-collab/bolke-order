@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { findCandidates, preferenceKey } from '../../src/catalogue/lookup'
+import { findCandidates, associationKey } from '../../src/catalogue/lookup'
 import { mergeCatalogue } from '../../src/catalogue/merge'
 import { SEED_PRODUCTS } from '../../src/catalogue/seed/products'
 import type { LookupQuery, OwnerOverride, Preference, SeedProduct } from '../../src/catalogue/types'
@@ -7,7 +7,7 @@ import { SAFOLA_2L, variantIds } from './helpers'
 
 const catalogue = mergeCatalogue(SEED_PRODUCTS, [], [], [])
 const find = (query: LookupQuery, preferences: Preference[] = []) =>
-  findCandidates(catalogue, preferences, query)
+  findCandidates(catalogue, preferences, [], query)
 
 describe('alias lookup', () => {
   it('finds native-script and Latin aliases', () => {
@@ -51,7 +51,7 @@ describe('alias lookup', () => {
   it('never treats an unavailable size as unique', () => {
     const query: LookupQuery = { phrase: 'parle g', size: { value: 5, unit: 'kg' } }
     const preference: Preference = {
-      key: preferenceKey('parle g', 'parle-g', 'parle-g--1packet'),
+      key: associationKey('parle g', 'parle-g', 'parle-g--1packet'),
       phrase: 'parle g',
       productId: 'parle-g',
       variantId: 'parle-g--1packet',
@@ -71,7 +71,7 @@ describe('alias lookup', () => {
       product.id === 'sugar' ? { ...product, retired: true } : product,
     )
     const lookUp = (overrides: OwnerOverride[]) =>
-      findCandidates(mergeCatalogue(retired, [], overrides, []), [], { phrase: 'chini' }).status
+      findCandidates(mergeCatalogue(retired, [], overrides, []), [], [], { phrase: 'chini' }).status
 
     expect(lookUp([])).toBe('none')
     expect(
@@ -101,7 +101,7 @@ describe('alias lookup', () => {
     )
     const lookUp = (overrides: OwnerOverride[]) =>
       variantIds(
-        findCandidates(mergeCatalogue(retired, [], overrides, []), [], { phrase: 'safola gold' }),
+        findCandidates(mergeCatalogue(retired, [], overrides, []), [], [], { phrase: 'safola gold' }),
       )
 
     expect(lookUp([])).toEqual(['safola-gold--1l', 'safola-gold--2l'])
@@ -131,7 +131,7 @@ describe('alias lookup', () => {
       variant: { id: 'user-500g', packSize: 500, unit: 'g', saleType: 'pack', pricePaise: 2500 },
     }
 
-    const result = findCandidates(mergeCatalogue(retired, [], [added], []), [], { phrase: 'chini' })
+    const result = findCandidates(mergeCatalogue(retired, [], [added], []), [], [], { phrase: 'chini' })
 
     expect(variantIds(result)).toContain('user-500g')
   })
@@ -141,7 +141,7 @@ describe('alias lookup', () => {
       product.id === 'sugar' ? { ...product, retired: true } : product,
     )
     const preference: Preference = {
-      key: preferenceKey('chini', 'sugar', 'sugar--1kg'),
+      key: associationKey('chini', 'sugar', 'sugar--1kg'),
       phrase: 'chini',
       productId: 'sugar',
       variantId: 'sugar--1kg',
@@ -149,7 +149,7 @@ describe('alias lookup', () => {
       lastSelectedAt: 5,
     }
 
-    const result = findCandidates(mergeCatalogue(retired, [], [], [preference]), [preference], {
+    const result = findCandidates(mergeCatalogue(retired, [], [], [preference]), [preference], [], {
       phrase: 'chini',
     })
 

@@ -1,16 +1,19 @@
 import type { LangCode } from '../shared/languages'
 import type { CatalogueDB } from './db'
-import { findCandidates, matchesPhrase, preferenceKey } from './lookup'
+import { associationKey, findCandidates, matchesPhrase } from './lookup'
 import { mergeCatalogue } from './merge'
 import { normalizeText } from './normalize'
 import type {
   ItemRef,
   LookupQuery,
   LookupResult,
+  MatchProvenance,
   OverrideChange,
   OwnerOverride,
   OwnerProduct,
+  ParserProposal,
   Product,
+  RemovalReason,
   SaleType,
   Unit,
   Variant,
@@ -46,6 +49,18 @@ export interface SelectionInput {
   chosen: ItemRef
   /** Every candidate that was offered, including the chosen one. */
   offered: readonly ItemRef[]
+}
+
+export interface RemovalInput {
+  /** The owner's answer. Never infer `wrong_product` from a deletion alone. */
+  reason: RemovalReason
+  match: MatchProvenance
+}
+
+export interface AliasResult {
+  clearedVariantId: string | null
+  /** Variants still rejected for this phrase. Ask which, if none was given. */
+  stillRejectedVariantIds: string[]
 }
 
 export interface RepositoryOptions {
@@ -106,6 +121,29 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
     await db.ownerOverrides.put(record)
   }
 
+  /** Call inside a read-write transaction that includes `rejections`. */
+  async function deactivateRejection(key: string): Promise<boolean> {
+    const rejection = await db.rejections.get(key)
+    if (!rejection?.active) return false
+    await db.rejections.put({ ...rejection, active: false })
+    return true
+  }
+
+  /**
+   * Checks stored records, not the merged catalogue, which leaves out some
+   * retired items. A line for a retired item can still be reported as wrong.
+   */
+  async function assertStoredItem({ productId, variantId }: ItemRef): Promise<void> {
+    const product =
+      (await db.seedProducts.get(productId)) ?? (await db.ownerProducts.get(productId))
+    if (!product) throw new CatalogueError('unknown_product')
+    const added = await db.ownerOverrides.where('productId').equals(productId).toArray()
+    const known =
+      product.variants.some((variant) => variant.id === variantId) ||
+      added.some((item) => item.kind === 'variantAdd' && item.variant.id === variantId)
+    if (!known) throw new CatalogueError('unknown_variant')
+  }
+
   /** Validates against the current catalogue and writes in the same transaction. */
   function changeCatalogue<T>(change: (catalogue: Product[]) => Promise<T>): Promise<T> {
     return db.transaction('rw', catalogueStores, async () => change(await loadCatalogue()))
@@ -130,16 +168,47 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
       return (await getCatalogue()).find((product) => product.id === productId)
     },
 
-    /** Read-only: it never saves a preference or an alias. */
-    findByAlias(query: LookupQuery): Promise<LookupResult> {
-      return db.transaction('r', catalogueStores, async () => {
+    /**
+     * Read-only: it never saves anything. Parser matches must come through
+     * `proposed`, so that they cannot bypass a rejection or hide ambiguity.
+     */
+    findByAlias(
+      query: LookupQuery,
+      proposed: readonly ParserProposal[] = [],
+    ): Promise<LookupResult> {
+      return db.transaction('r', [...catalogueStores, db.rejections], async () => {
         const catalogue = await loadCatalogue()
-        const preferences = await db.preferences
-          .where('phrase')
-          .equals(normalizeText(query.phrase))
-          .toArray()
-        return findCandidates(catalogue, preferences, query)
+        const phrase = normalizeText(query.phrase)
+        const preferences = await db.preferences.where('phrase').equals(phrase).toArray()
+        const rejections = await db.rejections.where('phrase').equals(phrase).toArray()
+        return findCandidates(catalogue, preferences, rejections, query, proposed)
       })
+    },
+
+    /**
+     * Records negative feedback only for `wrong_product`. It does not remove
+     * the order line. Call it once for each removal.
+     */
+    async recordRemoval({ reason, match }: RemovalInput): Promise<{ rejectionRecorded: boolean }> {
+      const { query, productId, variantId } = match
+      if (reason !== 'wrong_product' || !query) return { rejectionRecorded: false }
+
+      const stores = [db.seedProducts, db.ownerProducts, db.ownerOverrides, db.rejections]
+      await db.transaction('rw', stores, async () => {
+        const phrase = assertText(query.phrase)
+        await assertStoredItem({ productId, variantId })
+        const key = associationKey(phrase, productId, variantId)
+        if ((await db.rejections.get(key))?.active) return
+        await db.rejections.put({
+          key,
+          phrase,
+          productId,
+          variantId,
+          rejectedAt: now(),
+          active: true,
+        })
+      })
+      return { rejectionRecorded: true }
     },
 
     addProduct(input: NewProductInput): Promise<OwnerProduct> {
@@ -202,11 +271,40 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
       })
     },
 
-    addAlias(productId: string, lang: LangCode, text: string): Promise<void> {
-      return changeCatalogue(async (catalogue) => {
-        findProduct(catalogue, productId)
-        assertText(text)
+    /**
+     * An explicit owner decision, so it reverses a matching rejection. Aliases
+     * belong to products but rejections to variants: pass `variantId` to say
+     * which. Without it, only a single-variant product's rejection is cleared.
+     */
+    addAlias(
+      productId: string,
+      lang: LangCode,
+      text: string,
+      variantId?: string,
+    ): Promise<AliasResult> {
+      return db.transaction('rw', [...catalogueStores, db.rejections], async () => {
+        const product = findProduct(await loadCatalogue(), productId)
+        if (variantId !== undefined) findVariant(product, variantId)
+        const phrase = assertText(text)
         await saveOverride(productId, { kind: 'aliasAdd', lang, text: text.trim() })
+
+        const onlyVariant = product.variants.length === 1 ? product.variants[0]?.id : undefined
+        const target = variantId ?? onlyVariant
+        const cleared =
+          target !== undefined &&
+          (await deactivateRejection(associationKey(phrase, productId, target)))
+
+        const remaining = await db.rejections.where('phrase').equals(phrase).toArray()
+        return {
+          clearedVariantId: cleared ? target : null,
+          stillRejectedVariantIds: product.variants
+            .map((variant) => variant.id)
+            .filter((id) =>
+              remaining.some(
+                (item) => item.active && item.productId === productId && item.variantId === id,
+              ),
+            ),
+        }
       })
     },
 
@@ -228,7 +326,7 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
      * learning it cannot hide the other choices next time.
      */
     recordSelection({ query, lang, chosen, offered }: SelectionInput): Promise<void> {
-      return db.transaction('rw', catalogueStores, async () => {
+      return db.transaction('rw', [...catalogueStores, db.rejections], async () => {
         const phrase = assertText(query.phrase)
         const isChosen = (item: ItemRef) =>
           item.productId === chosen.productId && item.variantId === chosen.variantId
@@ -242,7 +340,9 @@ export function createRepository(db: CatalogueDB, options: RepositoryOptions = {
           products.set(product.id, product)
         }
 
-        const key = preferenceKey(phrase, chosen.productId, chosen.variantId)
+        const key = associationKey(phrase, chosen.productId, chosen.variantId)
+        // Choosing the item is a newer decision than any rejection of it.
+        await deactivateRejection(key)
         const previous = await db.preferences.get(key)
         await db.preferences.put({
           key,

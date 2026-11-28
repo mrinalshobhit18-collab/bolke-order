@@ -64,6 +64,21 @@ export interface Preference {
   lastSelectedAt: number
 }
 
+/**
+ * Negative feedback: the owner said this item was wrong for this phrase.
+ * It is kept apart from preferences and never preserves a retired item.
+ */
+export interface Rejection {
+  key: string
+  /** Normalised. */
+  phrase: string
+  productId: string
+  variantId: string
+  rejectedAt: number
+  /** False once a later explicit owner decision has reversed it. */
+  active: boolean
+}
+
 export interface Size {
   value: number
   unit: Unit
@@ -79,7 +94,13 @@ export interface ItemRef {
   variantId: string
 }
 
-export interface Candidate extends ItemRef {
+/** A match suggested by the language model. Without a variant ID, any variant. */
+export interface ParserProposal {
+  productId: string
+  variantId?: string
+}
+
+export interface CandidateDetails extends ItemRef {
   brand: string | null
   line: string | null
   name: string
@@ -92,22 +113,60 @@ export interface Candidate extends ItemRef {
   sizeMatched: boolean | null
   /** For this phrase and exact variant. */
   lastSelectedAt: number | null
+  /** False when only the parser proposed this product. */
+  aliasMatched: boolean
 }
 
-export type ChoiceReason = 'no_preference' | 'tied_preference' | 'size_unavailable'
+export type EligibleCandidate = CandidateDetails & { rejected: false }
+/** May only be shown as a deliberate manual choice, marked as rejected. */
+export type RejectedCandidate = CandidateDetails & { rejected: true }
+export type Candidate = EligibleCandidate | RejectedCandidate
+
+export type ChoiceReason =
+  | 'no_preference'
+  | 'tied_preference'
+  | 'size_unavailable'
+  | 'all_rejected'
 
 /**
- * Only `unique` has a `match`. A remembered preference is only ever a
- * `suggested` item, which the owner must confirm before it joins an order.
+ * Only `unique` has a `match`. Anything in `suggested` must be confirmed by the
+ * owner before it joins an order. Neither can hold a rejected candidate.
  */
 export type LookupResult = { query: LookupQuery } & (
   | { status: 'none' }
-  | { status: 'unique'; match: Candidate }
+  | { status: 'unique'; match: EligibleCandidate }
   | {
       status: 'needs_confirmation'
-      suggested: Candidate
-      /** Excludes `suggested`. Show these if the owner rejects it. */
+      reason: 'preference'
+      suggested: EligibleCandidate
+      /** Excludes `suggested`. Show these if the owner declines it. */
       alternatives: [Candidate, ...Candidate[]]
+    }
+  | {
+      status: 'needs_confirmation'
+      /** The only candidate, and no name or alias matched it. */
+      reason: 'unverified_match'
+      suggested: EligibleCandidate
+      alternatives: []
     }
   | { status: 'needs_choice'; reason: ChoiceReason; candidates: [Candidate, ...Candidate[]] }
 )
+
+export const REMOVAL_REASONS = [
+  'wrong_product',
+  'changed_mind',
+  'duplicate',
+  'out_of_stock',
+  'unclear',
+] as const
+export type RemovalReason = (typeof REMOVAL_REASONS)[number]
+
+/** How an order line was matched. Order lines must keep this unchanged. */
+export interface MatchProvenance extends ItemRef {
+  /** The exact phrase and size sent to lookup. Null if no phrase was used. */
+  query: LookupQuery | null
+  /** The original words. Null if not spoken. */
+  spokenText: string | null
+  lang: LangCode
+  addedBy: 'auto_unique' | 'owner_confirmed' | 'owner_chosen'
+}
