@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      # This computer only: /api/parse has no login and spends your model quota.
+      - '127.0.0.1:8080:8080'
+    env_file: .env
+    environment:
+      # These override .env, so it cannot break the port mapping.
+      HOST: 0.0.0.0
+      PORT: '8080'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped

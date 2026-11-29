@@ -1,32 +1,113 @@
-# React + TypeScript + Vite
+# Bolke Order
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A voice-first order notebook for kirana shop counters. The idea is in
+[docs/IDEA.md](docs/IDEA.md) and the full specification in [SPEC.md](SPEC.md).
 
-Currently, two official plugins are available:
+> **Current state:** the order parser and the `POST /api/parse` API work. The
+> app screen is still the Vite starter page.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Set up the key file
 
-## React Compiler
+There is **one key file: `.env`** in the project root. Local development, Docker
+and the live eval all read it. `.env.local` is not read by any of them.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Copy the template, then fill in `.env`:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+cp .env.example .env            # macOS, Linux, Git Bash
+Copy-Item .env.example .env     # Windows PowerShell
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| Variable | Required? | Meaning |
+|---|---|---|
+| `GROQ_API_KEY` | Yes, with the default provider | Key for Groq |
+| `GEMINI_API_KEY` | Only if `LLM_PROVIDER=gemini` | Key for Gemini |
+| `SARVAM_API_KEY` | No | Placeholder for speech-to-text. Not used yet |
+| `LLM_PROVIDER` | No | `groq` (default) or `gemini` |
+| `LLM_MODEL` | Only for Gemini | Overrides the provider's default model |
+
+The Gemini option has not been tried against the live service.
+
+Git ignores `.env`, and it is left out of the Docker image. Never put a key in
+`.env.example`, in `src/`, or in a variable starting with `VITE_`. A variable
+already set in your shell takes priority over `.env` in development and in the
+eval.
+
+## Run with Docker
+
+You need Docker with Compose, and a `.env` file. Compose stops with an error if
+the file is missing.
+
+```sh
+docker compose up
+```
+
+Open <http://localhost:8080>. The first run builds the image.
+
+| Task | Command |
+|---|---|
+| Rebuild after changing code | `docker compose up --build` |
+| Apply changes to `.env` | `docker compose up` (`docker compose restart` does not reload it) |
+| Stop and remove the container | `docker compose down` |
+| Check that the server is up | open <http://localhost:8080/api/health> |
+
+The health check does not test your key. This request does, and uses a little of
+your model quota (in PowerShell, type `curl.exe` and run it from Git Bash if the
+quotes cause trouble):
+
+```sh
+curl -s http://localhost:8080/api/parse \
+  -H 'content-type: application/json' \
+  -d '{"text":"do Parle-G","lang":"hi"}'
+```
+
+A reply with `"code":"missing_key"` means that the key for the selected provider
+is empty.
+
+**Port 8080 is busy:** in `docker-compose.yml`, change the middle number only,
+for example `127.0.0.1:8081:8080`, then open <http://localhost:8081>.
+
+**Access from other devices:** the port is published to this computer only,
+because `/api/parse` has no login or rate limit and spends your model quota.
+Testing the microphone on a phone will also need HTTPS or Chrome's USB port
+forwarding: browsers block the microphone on plain `http://` network addresses.
+
+`docker compose config` and `docker inspect` print your keys. Do not share their
+output.
+
+## Local development
+
+Needs Node 22.12 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open <http://localhost:5173>. This starts two processes:
+
+- Vite on port 5173, with hot module replacement.
+- The Hono API on `127.0.0.1:8787`, restarted when server code changes. Vite
+  proxies `/api` to it. `HOST` and `PORT` in `.env` do not change this address.
+
+`npm run dev:web` and `npm run dev:api` run them separately. Stop and start the
+command again after editing `.env`. Without a `.env` file the servers still
+start, and parsing returns `missing_key` unless a key is set in your shell.
+
+## Other commands
+
+| Command | What it does |
+|---|---|
+| `npm test` | Unit tests. They do not read `.env` or call a model |
+| `npm run build` | Type-checks, then builds `dist/` and `dist-server/` |
+| `npm start` | Serves a finished build on port 8080 (`HOST` and `PORT` change it). It does not read `.env` and, unlike Compose, listens on all network interfaces unless `HOST` is set |
+| `npm run lint` | Lint |
+| `npm run eval:parser` | Live check against the real model. Reads `.env` and uses your quota |
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/` | Web app, parser and catalogue |
+| `api/` | Web-standard server handlers. The only code that reads keys |
+| `server/` | Hono server that mounts `api/` and serves the built app |

@@ -1,0 +1,12 @@
+# Keys must never reach the image.
+.env*
+**/.env*
+
+node_modules
+.git
+dist
+dist-server
+**/*.log
+
+.claude
+.vibe-wise

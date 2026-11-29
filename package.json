@@ -4,15 +4,20 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "concurrently -k -n web,api npm:dev:web npm:dev:api",
+    "dev:web": "vite",
+    "dev:api": "node --watch --import tsx --env-file-if-exists=.env server/dev.ts",
+    "build": "tsc -b && vite build && vite build -c vite.server.config.ts",
+    "start": "node dist-server/server.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
     "eval:parser": "vitest run -c vitest.eval.config.ts"
   },
   "dependencies": {
+    "@hono/node-server": "^2.1.11",
     "dexie": "^4.4.7",
+    "hono": "^4.13.23",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -24,8 +29,10 @@
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
     "fake-indexeddb": "^6.2.8",
     "oxlint": "^1.94.0",
+    "tsx": "^4.23.15",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

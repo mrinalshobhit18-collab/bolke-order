@@ -5,7 +5,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['scripts/eval-*.test.ts'],
-    setupFiles: ['fake-indexeddb/auto'],
+    setupFiles: ['fake-indexeddb/auto', './scripts/load-env.setup.ts'],
     // Requests are spaced out to stay within the provider's rate limit.
     testTimeout: 60 * 60_000,
     disableConsoleIntercept: true,
