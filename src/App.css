@@ -332,3 +332,95 @@ button.wide {
   outline: 3px solid var(--primary);
   outline-offset: 1px;
 }
+
+/* Printing: the sheet replaces the app. It is never seen on screen. */
+.print-sheet {
+  display: none;
+}
+
+/*
+ * One @page rule cannot name both a 58 mm roll and A4, so no paper size is set:
+ * the owner picks it in the print dialog. A 5 mm margin leaves 48 mm of a roll.
+ */
+@page {
+  margin: 5mm;
+}
+
+@media print {
+  /* Black on white, also when the phone is in dark mode. */
+  html:has(.print-sheet),
+  html:has(.print-sheet) body {
+    color-scheme: light;
+    color: #000;
+    background: #fff;
+  }
+
+  body:has(> .print-sheet) > #root {
+    display: none;
+  }
+
+  .print-sheet {
+    display: block;
+    font-size: 12pt;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .print-sheet h1 {
+    margin: 0;
+    font-size: 1.35em;
+    text-align: center;
+  }
+
+  .print-sheet p {
+    margin: 0;
+  }
+
+  .print-sheet ol {
+    margin: 3mm 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px dashed #000;
+    border-bottom: 1px dashed #000;
+  }
+
+  .print-sheet li {
+    padding: 1.5mm 0;
+    break-inside: avoid;
+  }
+
+  .print-sheet .print-date,
+  .print-sheet .print-footer {
+    text-align: center;
+  }
+
+  /* The price stays on the right, on its own line if the quantity is long. */
+  .print-amount {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 3mm;
+  }
+
+  .print-price {
+    margin-left: auto;
+    font-weight: 700;
+  }
+
+  .print-sheet .print-total {
+    margin-bottom: 3mm;
+    font-size: 1.5em;
+    font-weight: 700;
+    text-align: right;
+    break-inside: avoid;
+  }
+}
+
+/* A4 and other wide paper: one centred column in larger text. */
+@media print and (min-width: 150mm) {
+  .print-sheet {
+    max-width: 140mm;
+    margin: 0 auto;
+    font-size: 16pt;
+  }
+}

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { SHOP_NAME } from '../../src/config'
 import type { ParseResult } from '../../src/parser/contract'
 import { ITEMS } from '../order/fixtures'
 import { findCard, inCard, ok, start } from './helpers'
@@ -98,7 +99,8 @@ describe('sending a parchi', () => {
     await app.user.type(phone(), '9876543210')
 
     const written = JSON.stringify(logs.flatMap((log) => log.mock.calls))
-    expect(written).not.toMatch(/9876543210|Total: |Kirana/)
+    expect(written).not.toMatch(/9876543210|Total: /)
+    expect(written).not.toContain(SHOP_NAME)
   })
 
   it('closes without changing the order', async () => {
@@ -232,5 +234,97 @@ describe('with several tabs', () => {
     expect(phone().value).toBe('')
     expect(message()).toContain('1. Sugar')
     expect(message()).not.toContain('Parle-G')
+  })
+})
+
+describe('printing a parchi', () => {
+  const sheet = () => document.querySelector<HTMLElement>('.print-sheet')
+  const texts = (selector: string) =>
+    [...sheet()!.querySelectorAll(selector)].map((node) => node.textContent)
+  const stubPrint = () => vi.spyOn(window, 'print').mockImplementation(() => {})
+
+  it('opens the print dialog only when the owner taps Print', async () => {
+    const print = stubPrint()
+    const app = await opened()
+    expect(print).not.toHaveBeenCalled()
+
+    await app.user.click(button('Print'))
+
+    expect(print).toHaveBeenCalledOnce()
+  })
+
+  it('puts the sheet beside the app, so that print can hide everything else', async () => {
+    await opened()
+
+    expect(sheet()!.parentElement).toBe(document.body)
+    expect(sheet()!.contains(screen.getByRole('main'))).toBe(false)
+    expect(document.querySelectorAll('.print-sheet')).toHaveLength(1)
+  })
+
+  it('shows the same parchi as the message', async () => {
+    await opened()
+
+    expect(texts('h1')).toEqual([SHOP_NAME])
+    expect(texts('.print-date')).toEqual([preview()!.split(/\n/)[1]])
+    expect(texts('.print-name')).toEqual(['1. Sugar', '2. Parle-G'])
+    expect(texts('.print-quantity')).toEqual(['1 kg', '2 × 1 packet'])
+    expect(texts('.print-price')).toEqual(['₹45', '₹20'])
+    expect(texts('.print-total')).toEqual(['Total: ₹65'])
+    expect(texts('.print-footer')).toEqual(['List prepared by the shop'])
+  })
+
+  it('has the accepted lines only, with no owner warning or phone number', async () => {
+    const app = await opened([ITEMS.sugar1kg, ITEMS.safola2l, ITEMS.vimBar])
+    await app.user.type(phone(), '9876543210')
+
+    expect(texts('.print-name')).toEqual(['1. Sugar'])
+    expect(texts('.print-total')).toEqual(['Total: ₹45'])
+    expect(sheet()!.textContent).not.toMatch(/safola|vim|not included|9876|98765|bill|gst/i)
+  })
+
+  it('does not need a valid phone number', async () => {
+    const print = stubPrint()
+    const app = await opened()
+    await app.user.type(phone(), '98765')
+
+    await app.user.click(button('Print'))
+
+    expect(print).toHaveBeenCalledOnce()
+  })
+
+  it('is disabled while a line is being changed, then prints the new quantity', async () => {
+    const print = stubPrint()
+    const app = await opened()
+
+    await app.user.click(inCard('Sugar').getByRole('button', { name: 'Change quantity' }))
+
+    expect(button('Print').disabled).toBe(true)
+    await app.user.click(button('Print'))
+    expect(print).not.toHaveBeenCalled()
+
+    const amount = inCard('Sugar').getByRole('textbox', { name: 'Amount' })
+    await app.user.clear(amount)
+    await app.user.type(amount, '2')
+    await app.user.click(inCard('Sugar').getByRole('button', { name: 'Confirm quantity' }))
+
+    expect(button('Print').disabled).toBe(false)
+    expect(texts('.print-quantity')[0]).toBe('2 kg')
+    expect(texts('.print-total')).toEqual(['Total: ₹110'])
+  })
+
+  it('has a sheet only while the panel is open', async () => {
+    const app = await start({ x: [ITEMS.sugar1kg] })
+    await app.type('x')
+    await findCard('Sugar')
+    expect(sheet()).toBeNull()
+
+    await app.user.click(sendButton())
+    expect(sheet()).not.toBeNull()
+    await app.user.click(button('Close'))
+    expect(sheet()).toBeNull()
+
+    await app.user.click(sendButton())
+    await app.user.click(button('New parchi'))
+    expect(sheet()).toBeNull()
   })
 })

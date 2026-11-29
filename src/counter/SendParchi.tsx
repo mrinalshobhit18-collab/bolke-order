@@ -7,6 +7,7 @@ import { t } from '../i18n'
 import type { Tab } from '../order/types'
 import { buildParchi, parchiText, sendBlocker } from '../parchi/parchi'
 import { readPhone, whatsappLink } from '../parchi/whatsapp'
+import { PrintSheet } from './PrintSheet'
 import type { VoiceSession } from './useVoice'
 
 /** The country code is shown apart from the number, which is split to be read. */
@@ -88,10 +89,14 @@ export function SendParchi({ tab, session }: { tab: Tab; session: VoiceSession |
                 {t('parchi.open')}
               </button>
             )}
+            <button type="button" disabled={blocker !== null} onClick={() => window.print()}>
+              {t('parchi.print')}
+            </button>
             <button type="button" onClick={() => setIssuedAt(null)}>
               {t('parchi.close')}
             </button>
           </div>
+          <PrintSheet parchi={parchi} />
         </>
       )}
     </section>
