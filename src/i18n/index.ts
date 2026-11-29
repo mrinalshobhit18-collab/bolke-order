@@ -20,6 +20,16 @@ export function formatPrice(paise: number): string {
   }).format(paise / 100)
 }
 
+const DATE_TIME = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+})
+
+export const formatDateTime = (date: Date): string => DATE_TIME.format(date)
+
 export const unitName = (unit: Unit): string => t(`unit.${unit}`)
 
 export const formatSize = ({ value, unit }: Size): string =>

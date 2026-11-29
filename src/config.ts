@@ -6,3 +6,6 @@ export const SHOP_LANG: LangCode = 'hi'
 
 /** The language of screen text and product names. */
 export const UI_LANG: LangCode = 'en'
+
+/** The heading of a parchi. A placeholder until there is a setup screen. */
+export const SHOP_NAME = 'Kirana Store'

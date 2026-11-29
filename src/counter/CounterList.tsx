@@ -3,6 +3,7 @@ import { excludedCount, totalPaise } from '../order/pricing'
 import { LineCard } from './LineCard'
 import { MicButton } from './MicButton'
 import { OrderInput } from './OrderInput'
+import { SendParchi } from './SendParchi'
 import type { Services } from './services'
 import { TabBar } from './TabBar'
 import { useCounter } from './useCounter'
@@ -37,6 +38,7 @@ export function CounterList({ services }: { services: Services }) {
           ))}
         </ul>
       )}
+      {tab.lines.length > 0 && <SendParchi key={tab.id} tab={tab} session={voice.session} />}
     </main>
   )
 }
