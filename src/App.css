@@ -114,6 +114,35 @@ header {
   color: var(--yellow);
 }
 
+.voice {
+  padding-top: 12px;
+}
+
+/* Large enough to hit without looking. */
+button.mic {
+  width: 100%;
+  min-height: 72px;
+  font-size: 1.25rem;
+  border-radius: 36px;
+}
+
+button.mic.recording {
+  color: var(--surface);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.heard {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.heard small {
+  display: block;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
 .order-input {
   padding: 12px 0;
 }

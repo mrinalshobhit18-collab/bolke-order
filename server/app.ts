@@ -5,8 +5,10 @@
 import { serveStatic } from '@hono/node-server/serve-static'
 import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
-import { POST as parse } from '../api/parse'
+import { GET as warmParse, POST as parse } from '../api/parse'
+import { GET as warmTranscribe, POST as transcribe } from '../api/transcribe'
 import type { ApiErrorCode } from '../src/parser/contract'
+import { MAX_AUDIO_BYTES } from '../src/speech/contract'
 
 /** Far above the longest text the parse handler accepts, in any script. */
 export const MAX_BODY_BYTES = 16 * 1024
@@ -34,15 +36,21 @@ export function createApp({ staticRoot, log }: AppOptions = {}): Hono {
     log?.(`${c.req.method} ${c.req.path} ${c.res.status} ${elapsed}ms`)
   })
 
-  const limit = bodyLimit({
-    maxSize: MAX_BODY_BYTES,
-    onError: (c) => c.json(apiError('bad_request'), 413),
-  })
+  const limited = (maxSize: number) =>
+    bodyLimit({ maxSize, onError: (c) => c.json(apiError('bad_request'), 413) })
 
-  // M4: add /api/transcribe here, in the same way. WebSocket streaming will
-  // also need an upgrade handler on the Node server (see serve.ts).
-  app.post('/api/parse', limit, (c) => parse(c.req.raw))
-  app.all('/api/parse', (c) => c.json(apiError('bad_request'), 405, { allow: 'POST' }))
+  // GET is the warm-up request. Hono also answers HEAD with the GET route.
+  // WebSocket streaming will also need an upgrade handler on the Node server
+  // (see serve.ts).
+  const routes = [
+    { path: '/api/parse', post: parse, get: warmParse, maxSize: MAX_BODY_BYTES },
+    { path: '/api/transcribe', post: transcribe, get: warmTranscribe, maxSize: MAX_AUDIO_BYTES },
+  ]
+  for (const { path, post, get, maxSize } of routes) {
+    app.post(path, limited(maxSize), (c) => post(c.req.raw))
+    app.get(path, () => get())
+    app.all(path, (c) => c.json(apiError('bad_request'), 405, { allow: 'GET, POST' }))
+  }
 
   // Every other API path ends here, so it can never receive the app shell.
   const unknownRoute = () => Response.json({ error: { code: 'not_found' } }, { status: 404 })

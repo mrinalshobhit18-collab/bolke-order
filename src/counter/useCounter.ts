@@ -39,8 +39,11 @@ export function useCounter({ parseOrder, repository }: Services) {
   const rechecks = useRef(new Map<string, number>())
 
   const replace = (tabId: string, line: Line) => dispatch({ type: 'line_replaced', tabId, line })
-  const notify = (tabId: string, notice: Notice) =>
+  const notify = (tabId: string, notice: Notice | null) =>
     dispatch({ type: 'notice_set', tabId, notice })
+
+  /** The tab as it is now, for work that resumes after an await. */
+  const tabNow = (tabId: string) => latest.current.tabs.find((tab) => tab.id === tabId)
 
   async function resolveUpToDate(order: ParsedOrder): Promise<ResolveResult> {
     let seen: number
@@ -181,7 +184,7 @@ export function useCounter({ parseOrder, repository }: Services) {
     await Promise.all(affected.map((waiting) => recheck(waiting.tabId, waiting.line)))
   }
 
-  return { state, dispatch, replace, submit, answer, pick, recheck, remove }
+  return { state, dispatch, notify, tabNow, replace, submit, answer, pick, recheck, remove }
 }
 
 export type Counter = ReturnType<typeof useCounter>

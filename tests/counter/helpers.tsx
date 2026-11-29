@@ -10,6 +10,7 @@ import App from '../../src/App'
 import type { ParsedItem, ParseRequest, ParseResult } from '../../src/parser/contract'
 import { setup } from '../catalogue/helpers'
 import { order } from '../order/fixtures'
+import { fakeSpeech } from './fake-speech'
 
 export type Reply = ParsedItem[] | ParseResult | (() => Promise<ParseResult>)
 
@@ -39,11 +40,12 @@ export async function start(
   const recordRemoval = vi.spyOn(repository, 'recordRemoval')
   const realFindByAlias = repository.findByAlias
   const findByAlias = vi.spyOn(repository, 'findByAlias')
+  const voice = fakeSpeech()
   const user = userEvent.setup()
   // StrictMode, as in main.tsx: it must not cause a second write.
   render(
     <StrictMode>
-      <App services={{ parseOrder, repository }} />
+      <App services={{ parseOrder, repository, speech: voice.speech }} />
     </StrictMode>,
   )
 
@@ -62,6 +64,7 @@ export async function start(
     recordRemoval,
     findByAlias,
     realFindByAlias,
+    voice,
     user,
     type,
   }

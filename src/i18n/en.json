@@ -21,6 +21,15 @@
   "input.adding": "Reading…",
   "input.retry": "Retry",
 
+  "voice.start": "Speak the order",
+  "voice.starting": "Starting the mic…",
+  "voice.stop": "Listening… tap to stop ({seconds}s)",
+  "voice.stopFor": "Stop recording for {name} ({seconds}s)",
+  "voice.transcribing": "Writing it down…",
+  "voice.transcribingFor": "Writing down {name}…",
+  "voice.heard": "Heard: {text}",
+  "voice.limit": "Stopped at the 30-second limit. Tap the mic again to add more.",
+
   "list.empty": "No items yet.",
 
   "card.ready": "Added",
@@ -81,9 +90,26 @@
   "notice.parse.rate_limited": "Too many requests. Wait a little.",
   "notice.parse.rate_limited_seconds": "Too many requests. Wait {seconds} seconds.",
   "notice.catalogue_error": "Could not read the item list.",
-  "notice.changes_unsupported": "Typed changes are not supported yet. Use the buttons on the cards.",
+  "notice.changes_unsupported": "Changes by voice or text are not supported yet. Use the buttons on the cards.",
   "notice.command_unsupported": "This command is not supported yet.",
   "notice.no_items": "No item found in that text.",
   "notice.choice_not_saved": "This choice could not be remembered.",
-  "notice.removal_not_saved": "The removal reason could not be remembered."
+  "notice.removal_not_saved": "The removal reason could not be remembered.",
+  "notice.recording_cancelled": "Recording stopped because the app was hidden. Record again.",
+
+  "notice.speech.unsupported": "The mic does not work here. Use Chrome over HTTPS or on localhost, or type the order.",
+  "notice.speech.mic_denied": "Mic permission is off. Allow the mic in the browser settings, or type the order.",
+  "notice.speech.no_mic": "No microphone was found.",
+  "notice.speech.mic_busy": "The mic could not be opened. Another app may be using it.",
+  "notice.speech.recording_failed": "Recording failed. Try again.",
+  "notice.speech.too_short": "That was too short. Tap, speak, then tap to stop.",
+  "notice.speech.no_speech": "No speech was heard. Try again, closer to the phone.",
+  "notice.speech.offline": "No internet.",
+  "notice.speech.timeout": "Writing down the speech took too long.",
+  "notice.speech.bad_request": "The recording could not be sent.",
+  "notice.speech.missing_key": "Speech is not set up on the server.",
+  "notice.speech.bad_config": "Speech is not set up correctly on the server.",
+  "notice.speech.quota": "The speech credit is used up.",
+  "notice.speech.audio_rejected": "The recording could not be understood. Record again.",
+  "notice.speech.server_error": "Something went wrong while writing down the speech."
 }

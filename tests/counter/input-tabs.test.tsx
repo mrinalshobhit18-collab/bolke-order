@@ -66,8 +66,8 @@ describe('errors and ignored commands', () => {
   })
 
   it.each<[Intent, string]>([
-    ['remove_item', 'Typed changes are not supported yet. Use the buttons on the cards.'],
-    ['change_quantity', 'Typed changes are not supported yet. Use the buttons on the cards.'],
+    ['remove_item', 'Changes by voice or text are not supported yet. Use the buttons on the cards.'],
+    ['change_quantity', 'Changes by voice or text are not supported yet. Use the buttons on the cards.'],
     ['show_total', 'This command is not supported yet.'],
     ['new_product', 'This command is not supported yet.'],
     ['unknown', 'No item found in that text.'],

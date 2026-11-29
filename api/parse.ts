@@ -60,3 +60,8 @@ export async function POST(request: Request): Promise<Response> {
     ? Response.json(result.value)
     : errorResponse(result.code, result.retryAfterSeconds)
 }
+
+/** Sent when the mic opens, to start the function early. It does no other work. */
+export function GET(): Response {
+  return new Response(null, { status: 204 })
+}

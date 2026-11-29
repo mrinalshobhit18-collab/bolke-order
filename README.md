@@ -3,9 +3,10 @@
 A voice-first order notebook for kirana shop counters. The idea is in
 [docs/IDEA.md](docs/IDEA.md) and the full specification in [SPEC.md](SPEC.md).
 
-> **Current state:** the Counter List screen works with typed orders: cards,
-> owner confirmation, a running total and up to four parchis. There is no mic,
-> WhatsApp or print yet, and open parchis are lost on reload.
+> **Current state:** the Counter List screen works with spoken or typed orders:
+> cards, owner confirmation, a running total and up to four parchis. Spoken edits
+> and replies, WhatsApp and print are not built, and open parchis are lost on
+> reload.
 
 ## Set up the key file
 
@@ -23,7 +24,7 @@ Copy-Item .env.example .env     # Windows PowerShell
 |---|---|---|
 | `GROQ_API_KEY` | Yes, with the default provider | Key for Groq |
 | `GEMINI_API_KEY` | Only if `LLM_PROVIDER=gemini` | Key for Gemini |
-| `SARVAM_API_KEY` | No | Placeholder for speech-to-text. Not used yet |
+| `SARVAM_API_KEY` | For the mic | Key for Sarvam speech-to-text. Typed orders work without it |
 | `LLM_PROVIDER` | No | `groq` (default) or `gemini` |
 | `LLM_MODEL` | Only for Gemini | Overrides the provider's default model |
 
@@ -69,9 +70,22 @@ is empty.
 for example `127.0.0.1:8081:8080`, then open <http://localhost:8081>.
 
 **Access from other devices:** the port is published to this computer only,
-because `/api/parse` has no login or rate limit and spends your model quota.
-Testing the microphone on a phone will also need HTTPS or Chrome's USB port
-forwarding: browsers block the microphone on plain `http://` network addresses.
+because `/api/parse` and `/api/transcribe` have no login or rate limit and spend
+your model quota and speech credit. The microphone also needs `localhost` or
+HTTPS: browsers block it on plain `http://` network addresses. To test on an
+Android phone, use Chrome's USB port forwarding and open `localhost` on the
+phone.
+
+## Voice input
+
+Tap the mic, speak, then tap again. Recording stops by itself after 28 seconds,
+because one speech request is limited to 30. The recording goes to
+`/api/transcribe`, which sends it to Sarvam (model and mode are set in
+`api/_stt.ts`). The transcript then takes the same path as typed text. The app and
+server do not store or log audio or transcripts.
+
+The browser console logs the mic start, speech-to-text, parse and total times.
+Speech is not streamed yet, so no words appear while you are speaking.
 
 `docker compose config` and `docker inspect` print your keys. Do not share their
 output.

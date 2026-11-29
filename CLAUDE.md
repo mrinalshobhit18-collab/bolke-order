@@ -40,6 +40,11 @@ Full spec: @SPEC.md
 - In M8: revisit persisting open parchis across page reloads. M3 does not keep
   them.
 
+- M4 speech-to-text is batch (record, then upload), a temporary exception to the
+  streaming rule under Latency. Streaming STT is a later latency optimization: add
+  it behind the same interface in src/speech/speech.ts. It also needs a WebSocket
+  upgrade handler on the Node server (server/serve.ts).
+
 - Parser can't classify context-dependent intents standalone: "answer" (needs a
   pending question) and send_whatsapp (needs a ready parchi) return "unknown".
   Solve via app state in M4/M5 (pass context to the parser, or route by state);

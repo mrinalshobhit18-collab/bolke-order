@@ -1,5 +1,5 @@
 /** Pure. Database writes never happen here: StrictMode runs reducers twice. */
-import type { CounterState, Line, Notice, Tab } from './types'
+import type { CounterState, Heard, Line, Notice, Tab } from './types'
 
 export const MAX_TABS = 4
 
@@ -9,6 +9,7 @@ export type CounterAction =
   | { type: 'tab_close_asked'; tabId: string; asking: boolean }
   | { type: 'tab_closed'; tabId: string }
   | { type: 'draft_changed'; tabId: string; draft: string }
+  | { type: 'voice_heard'; tabId: string; heard: Heard }
   | { type: 'parse_started'; tabId: string }
   | { type: 'parse_failed'; tabId: string; notice: Notice }
   /** `text` is what was submitted. */
@@ -25,6 +26,7 @@ function addTab({ tabs, created }: CounterState): CounterState {
     id: `tab-${created + 1}`,
     number,
     draft: '',
+    heard: null,
     parsing: false,
     notice: null,
     confirmingClose: false,
@@ -66,6 +68,8 @@ export function counterReducer(state: CounterState, action: CounterAction): Coun
       return closeTab(state, action.tabId)
     case 'draft_changed':
       return updateTab(state, action.tabId, (tab) => ({ ...tab, draft: action.draft }))
+    case 'voice_heard':
+      return updateTab(state, action.tabId, (tab) => ({ ...tab, heard: action.heard }))
     case 'parse_started':
       return updateTab(state, action.tabId, (tab) => ({ ...tab, parsing: true, notice: null }))
     case 'parse_failed':

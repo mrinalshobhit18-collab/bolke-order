@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MAX_BODY_BYTES, createApp } from '../../server/app'
+import { MAX_AUDIO_BYTES } from '../../src/speech/contract'
 
 const INDEX = '<!doctype html><title>test shell</title>'
 
@@ -31,7 +32,13 @@ afterAll(() => rmSync(root, { recursive: true, force: true }))
 beforeEach(() => {
   lines = []
   // No test may use a real key or reach a real provider.
-  for (const name of ['GROQ_API_KEY', 'GEMINI_API_KEY', 'LLM_PROVIDER', 'LLM_MODEL']) {
+  for (const name of [
+    'GROQ_API_KEY',
+    'GEMINI_API_KEY',
+    'SARVAM_API_KEY',
+    'LLM_PROVIDER',
+    'LLM_MODEL',
+  ]) {
     vi.stubEnv(name, '')
   }
   vi.stubGlobal('fetch', () => Promise.reject(new Error('unexpected network call')))
@@ -94,11 +101,59 @@ describe('POST /api/parse', () => {
     expect(await response.json()).toEqual({ error: { code: 'bad_request' } })
   })
 
-  it.each(['GET', 'PUT', 'DELETE'])('answers %s with 405', async (method) => {
+  it.each(['PUT', 'DELETE'])('answers %s with 405', async (method) => {
     const response = await app().request('/api/parse', { method })
 
     expect(response.status).toBe(405)
-    expect(response.headers.get('allow')).toBe('POST')
+    expect(response.headers.get('allow')).toBe('GET, POST')
+  })
+})
+
+describe('POST /api/transcribe', () => {
+  const send = (body: Uint8Array<ArrayBuffer>, path = '/api/transcribe?lang=hi') =>
+    app().request(path, { method: 'POST', headers: { 'content-type': 'audio/webm' }, body })
+
+  it('reads the key from the runtime environment', async () => {
+    const response = await send(new Uint8Array([1, 2, 3]))
+
+    expect(response.status).toBe(500)
+    expect(await response.json()).toEqual({ error: { code: 'missing_key' } })
+  })
+
+  it('accepts audio far larger than the parse limit', async () => {
+    const response = await send(new Uint8Array(MAX_BODY_BYTES * 8))
+
+    expect(await response.json()).toEqual({ error: { code: 'missing_key' } })
+  })
+
+  it('rejects oversized audio before the handler reads it', async () => {
+    const response = await send(new Uint8Array(MAX_AUDIO_BYTES + 1))
+
+    expect(response.status).toBe(413)
+    expect(await response.json()).toEqual({ error: { code: 'bad_request' } })
+  })
+
+  it('answers PUT with 405', async () => {
+    const response = await app().request('/api/transcribe', { method: 'PUT' })
+
+    expect(response.status).toBe(405)
+    expect(response.headers.get('allow')).toBe('GET, POST')
+  })
+
+  it('logs the path only', async () => {
+    await send(new Uint8Array([1]), '/api/transcribe?lang=hi&note=9876543210')
+
+    expect(lines).toHaveLength(1)
+    expect(lines[0]).toMatch(/^POST \/api\/transcribe 500 \d+ms$/)
+  })
+})
+
+describe('warm-up requests', () => {
+  it.each(['/api/parse', '/api/transcribe'])('answers GET %s with an empty 204', async (path) => {
+    const response = await app().request(path)
+
+    expect(response.status).toBe(204)
+    expect(await response.text()).toBe('')
   })
 })
 
@@ -110,7 +165,7 @@ describe('other API paths', () => {
     expect(await response.json()).toEqual({ status: 'ok' })
   })
 
-  it.each(['/api', '/api/', '/api/transcribe', '/api/parse.ts'])(
+  it.each(['/api', '/api/', '/api/speech', '/api/parse.ts'])(
     'answers %s with a JSON 404, never the app shell',
     async (path) => {
       const response = await app().request(path)

@@ -1,13 +1,16 @@
 import { formatPrice, t } from '../i18n'
 import { excludedCount, totalPaise } from '../order/pricing'
 import { LineCard } from './LineCard'
+import { MicButton } from './MicButton'
 import { OrderInput } from './OrderInput'
 import type { Services } from './services'
 import { TabBar } from './TabBar'
 import { useCounter } from './useCounter'
+import { useVoice } from './useVoice'
 
 export function CounterList({ services }: { services: Services }) {
   const counter = useCounter(services)
+  const voice = useVoice(counter, services.speech)
   const { tabs, activeTabId } = counter.state
   const tab = tabs.find((item) => item.id === activeTabId)
   if (!tab) return null
@@ -23,7 +26,8 @@ export function CounterList({ services }: { services: Services }) {
           {excluded > 0 && <small>{t('total.excluded', { count: excluded })}</small>}
         </div>
       </header>
-      <OrderInput counter={counter} tab={tab} />
+      <MicButton voice={voice} tabs={tabs} tab={tab} />
+      <OrderInput counter={counter} voice={voice} tab={tab} />
       {tab.lines.length === 0 ? (
         <p className="empty">{t('list.empty')}</p>
       ) : (

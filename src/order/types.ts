@@ -3,6 +3,7 @@ import type { Candidate, MatchProvenance, Unit } from '../catalogue/types'
 import type { Intent, ParseError } from '../parser/contract'
 import type { OrderQuantity, ResolvedItem } from '../parser/resolve'
 import type { LangCode } from '../shared/languages'
+import type { SpeechError } from '../speech/contract'
 
 export type LineQuantity = Exclude<OrderQuantity, { kind: 'unclear' }>
 
@@ -60,6 +61,16 @@ export type Notice =
   | { code: 'no_items' }
   | { code: 'choice_not_saved' }
   | { code: 'removal_not_saved' }
+  /** `canRetry` means the same recording can be sent again. */
+  | { code: 'speech_error'; error: SpeechError; canRetry: boolean }
+  | { code: 'recording_cancelled' }
+
+/** What the mic last heard for a tab. It stays on screen beside the cards. */
+export interface Heard {
+  text: string
+  /** The recording was stopped at the time limit. */
+  truncated: boolean
+}
 
 export interface Tab {
   /** Never reused, so that a late result cannot reach a newer tab. */
@@ -67,6 +78,7 @@ export interface Tab {
   /** Shown to the owner. */
   number: number
   draft: string
+  heard: Heard | null
   parsing: boolean
   notice: Notice | null
   confirmingClose: boolean
