@@ -1,5 +1,6 @@
 /** The parchi's data and text. Real lookup on an in-memory database; no network. */
 import { describe, expect, it } from 'vitest'
+import { SHOP_NAME } from '../../src/config'
 import { formatDateTime } from '../../src/i18n'
 import { acceptLine, createLine } from '../../src/order/lines'
 import { totalPaise } from '../../src/order/pricing'
@@ -34,7 +35,7 @@ describe('the parchi text', () => {
 
     expect(textOf(lines)).toBe(
       [
-        'Kirana Store',
+        SHOP_NAME,
         formatDateTime(ISSUED),
         '',
         '1. Sugar',

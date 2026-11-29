@@ -8,4 +8,4 @@ export const SHOP_LANG: LangCode = 'hi'
 export const UI_LANG: LangCode = 'en'
 
 /** The heading of a parchi. A placeholder until there is a setup screen. */
-export const SHOP_NAME = 'Kirana Store'
+export const SHOP_NAME = 'Mukesh Kirana'
