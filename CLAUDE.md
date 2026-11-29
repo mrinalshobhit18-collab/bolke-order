@@ -39,3 +39,8 @@ Full spec: @SPEC.md
   the right line on the parchi. M3 only shows a notice for these.
 - In M8: revisit persisting open parchis across page reloads. M3 does not keep
   them.
+
+- Parser can't classify context-dependent intents standalone: "answer" (needs a
+  pending question) and send_whatsapp (needs a ready parchi) return "unknown".
+  Solve via app state in M4/M5 (pass context to the parser, or route by state);
+  buttons cover them meanwhile. Do NOT add prompt rules for these.
