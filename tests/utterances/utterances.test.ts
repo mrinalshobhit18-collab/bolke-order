@@ -23,6 +23,7 @@ describe('typed utterances', () => {
       'count-and-pack-size',
       'generalise-repeated-number',
       'no-match',
+      'trailing-particle-trimmed',
       'vague-description-not-guessed',
     ])
     for (const { expected, knownLimitation } of limited) {
