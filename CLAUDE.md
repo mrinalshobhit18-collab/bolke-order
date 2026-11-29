@@ -33,3 +33,9 @@ Full spec: @SPEC.md
 - Pre-warm the parse function when the mic opens (avoid cold starts).
 - All non-network work (lookup, resolve, totals, parchi) stays on-device.
 - Log wall-clock latency per parse; measure, don't guess.
+
+## Deferred decisions (set when M3 was approved)
+- Before M4: plan how a typed or spoken "remove" / quantity-change command finds
+  the right line on the parchi. M3 only shows a notice for these.
+- In M8: revisit persisting open parchis across page reloads. M3 does not keep
+  them.
