@@ -1,0 +1,38 @@
+import { formatPrice, t } from '../i18n'
+import { excludedCount, totalPaise } from '../order/pricing'
+import { LineCard } from './LineCard'
+import { OrderInput } from './OrderInput'
+import type { Services } from './services'
+import { TabBar } from './TabBar'
+import { useCounter } from './useCounter'
+
+export function CounterList({ services }: { services: Services }) {
+  const counter = useCounter(services)
+  const { tabs, activeTabId } = counter.state
+  const tab = tabs.find((item) => item.id === activeTabId)
+  if (!tab) return null
+  const excluded = excludedCount(tab.lines)
+
+  return (
+    <main className="counter">
+      <header>
+        <TabBar counter={counter} active={tab} />
+        <div className="total">
+          <span>{t('total.label')}</span>
+          <strong data-testid="total">{formatPrice(totalPaise(tab.lines))}</strong>
+          {excluded > 0 && <small>{t('total.excluded', { count: excluded })}</small>}
+        </div>
+      </header>
+      <OrderInput counter={counter} tab={tab} />
+      {tab.lines.length === 0 ? (
+        <p className="empty">{t('list.empty')}</p>
+      ) : (
+        <ul className="lines">
+          {tab.lines.map((line) => (
+            <LineCard key={line.id} counter={counter} tabId={tab.id} line={line} />
+          ))}
+        </ul>
+      )}
+    </main>
+  )
+}

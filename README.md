@@ -3,8 +3,9 @@
 A voice-first order notebook for kirana shop counters. The idea is in
 [docs/IDEA.md](docs/IDEA.md) and the full specification in [SPEC.md](SPEC.md).
 
-> **Current state:** the order parser and the `POST /api/parse` API work. The
-> app screen is still the Vite starter page.
+> **Current state:** the Counter List screen works with typed orders: cards,
+> owner confirmation, a running total and up to four parchis. There is no mic,
+> WhatsApp or print yet, and open parchis are lost on reload.
 
 ## Set up the key file
 
