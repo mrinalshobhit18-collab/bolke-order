@@ -31,6 +31,9 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 const tokenCounts: number[] = []
 let lastTokens = 0
+/** Wall-clock time of each successful provider request, until its body arrived. */
+const latencies: number[] = []
+let lastMs = 0
 
 /** What the provider sent for the current run, one entry for each request. */
 const rawReplies: string[] = []
@@ -48,6 +51,7 @@ function watchProvider(): void {
   const send = globalThis.fetch
   vi.stubGlobal('fetch', async (...args: Parameters<typeof fetch>) => {
     let response: Response
+    const started = performance.now()
     try {
       response = await send(...args)
     } catch (error) {
@@ -55,10 +59,13 @@ function watchProvider(): void {
       throw error
     }
     const text = await response.clone().text()
+    const elapsed = Math.round(performance.now() - started)
     if (!response.ok) {
       record(`(HTTP ${response.status}) ${text}`)
       return response
     }
+    lastMs = elapsed
+    latencies.push(elapsed)
     let content: unknown
     try {
       const body = JSON.parse(text) as ProviderBody
@@ -143,6 +150,7 @@ describe.skipIf(!configured)('live parser evaluation', () => {
       const seen = new Set<string>()
       for (let run = 0; run < RUNS; run += 1) {
         lastTokens = 0
+        lastMs = 0
         rawReplies.length = 0
         const { problems, phrases } = await differences(test)
         seen.add(phrases)
@@ -151,7 +159,7 @@ describe.skipIf(!configured)('live parser evaluation', () => {
         const note =
           (IN_PROMPT.has(test.text) ? ' [also a prompt example]' : '') +
           (test.knownLimitation ? ' [known model limitation]' : '')
-        console.log(`${problems.length ? 'FAIL' : 'ok  '} ${test.name} (${lastTokens} tokens)${note}`)
+        console.log(`${problems.length ? 'FAIL' : 'ok  '} ${test.name} (${lastTokens} tokens, ${lastMs} ms)${note}`)
         if (problems.length) {
           console.log(`     text: ${test.text}`)
           for (const problem of problems) console.log(`     problem: ${problem}`)
@@ -166,6 +174,8 @@ describe.skipIf(!configured)('live parser evaluation', () => {
 
     const total = tokenCounts.reduce((sum, value) => sum + value, 0)
     console.log(`\nAverage tokens per request: ${Math.round(total / (tokenCounts.length || 1))}`)
+    const totalMs = latencies.reduce((sum, value) => sum + value, 0)
+    console.log(`Average latency per request: ${Math.round(totalMs / (latencies.length || 1))} ms`)
     console.log(`Phrases that changed between runs: ${unstable.length}`)
     for (const line of unstable) console.log(`  ${line}`)
 

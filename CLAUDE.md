@@ -24,3 +24,12 @@ Full spec: @SPEC.md
 - After each milestone: run tests, run build, then commit.
 - One feature per session. Use /clear between milestones.
 - When resolve flags unclear_quantity, M3 must ask the owner for the quantity before accepting quantityFor's default. Never auto-use the default on a flagged item.
+
+## Latency (voice UX — hard requirement)
+- Perceived latency near-zero: stream STT so the transcript appears while the
+  owner speaks (Sarvam streaming/WebSocket). No record-then-upload.
+- Keep the LLM prompt small; cache the static catalogue (Groq prompt caching).
+  Only the utterance is fresh input.
+- Pre-warm the parse function when the mic opens (avoid cold starts).
+- All non-network work (lookup, resolve, totals, parchi) stays on-device.
+- Log wall-clock latency per parse; measure, don't guess.
