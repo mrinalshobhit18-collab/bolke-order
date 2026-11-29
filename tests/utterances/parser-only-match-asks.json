@@ -1,18 +1,18 @@
 {
   "name": "parser-only-match-asks",
   "lang": "hi",
-  "text": "do peela biscuit",
+  "text": "do Clinic shampoo",
   "modelResponse": {
     "intent": "add_items",
     "items": [
       {
-        "spoken_text": "do peela biscuit",
-        "phrase": "peela biscuit",
+        "spoken_text": "do Clinic shampoo",
+        "phrase": "Clinic shampoo",
         "quantity": 2,
         "unit": null,
         "count": null,
         "price_rupees": null,
-        "matched_product_id": "parle-g",
+        "matched_product_id": "clinic-plus",
         "confidence": 0.95
       }
     ],
@@ -27,13 +27,13 @@
     "intent": "add_items",
     "items": [
       {
-        "phrase": "peela biscuit",
+        "phrase": "Clinic shampoo",
         "measure": null,
         "count": 2,
         "countUnit": null,
         "status": "needs_confirmation",
         "variantIds": [
-          "parle-g--1packet"
+          "clinic-plus--175ml"
         ],
         "confirmReasons": [
           "not_unique"

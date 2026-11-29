@@ -5,7 +5,8 @@
 import type { CatalogueRepository } from '../catalogue/repository'
 import type { Candidate, LookupResult, ParserProposal, Size } from '../catalogue/types'
 import type { Intent, ParsedItem, ParsedOrder } from './contract'
-import { sameDimension, toBaseValue } from './units'
+import { normalizeText } from '../catalogue/normalize'
+import { sameDimension, toBaseValue, trimPhrase } from './units'
 
 export type ConfirmReason =
   | 'not_unique'
@@ -18,7 +19,11 @@ export interface ResolvedItem {
   item: ParsedItem
   /** Unchanged from M1. `lookup.query` is exactly what was sent. */
   lookup: LookupResult
-  /** If this is not empty, the owner must be asked, even for a unique match. */
+  /**
+   * If this is not empty, the owner must be asked, even for a unique match.
+   * With `unclear_quantity`, ask for the quantity before using `quantityFor`:
+   * it cannot know about a number that is missing.
+   */
   confirmReasons: ConfirmReason[]
 }
 
@@ -124,6 +129,36 @@ function isUnusual({ measure, count }: ParsedItem): boolean {
   )
 }
 
+/** A word such as "wala", which `trimPhrase` removes from the end of a phrase. */
+const isParticle = (word: string) => trimPhrase(`item ${word}`) === 'item'
+
+/** The words of the item's segment before and after the product, without particles. */
+function wordsAround({ spokenText, phrase }: ParsedItem): { before: number; after: number } {
+  const spoken = normalizeText(spokenText).split(' ')
+  const product = normalizeText(phrase).split(' ')
+  const start = spoken.findIndex((_, index) =>
+    product.every((word, offset) => spoken[index + offset] === word),
+  )
+  if (start === -1) return { before: 0, after: 0 }
+  const count = (words: string[]) => words.filter((word) => !isParticle(word)).length
+  return {
+    before: count(spoken.slice(0, start)),
+    after: count(spoken.slice(start + product.length)),
+  }
+}
+
+/**
+ * The model sometimes leaves out a spoken number. This only decides whether to
+ * ask: it never reads or fills in the number, so it needs no number words.
+ * With nothing returned, any other word is suspect. With only a weight or
+ * volume, words on both sides suggest two numbers, as in "do Safola do litre".
+ */
+function numberMayBeMissing(item: ParsedItem): boolean {
+  if (item.count !== null) return false
+  const { before, after } = wordsAround(item)
+  return item.measure ? before > 0 && after > 0 : before + after > 0
+}
+
 function confirmReasons(intent: Intent, item: ParsedItem, lookup: LookupResult): ConfirmReason[] {
   const reasons: ConfirmReason[] = []
   if (lookup.status !== 'unique') reasons.push('not_unique')
@@ -132,9 +167,12 @@ function confirmReasons(intent: Intent, item: ParsedItem, lookup: LookupResult):
   if (intent === 'remove_item') return reasons
 
   if (item.unrecognizedUnit) reasons.push('unrecognized_unit')
-  else if (lookup.status === 'unique' && quantityFor(lookup.match, item).kind === 'unclear') {
-    reasons.push('unclear_quantity')
-  }
+  // An unknown unit already explains why the match's quantity is unclear.
+  const unclearForMatch =
+    !item.unrecognizedUnit &&
+    lookup.status === 'unique' &&
+    quantityFor(lookup.match, item).kind === 'unclear'
+  if (unclearForMatch || numberMayBeMissing(item)) reasons.push('unclear_quantity')
   if (isUnusual(item)) reasons.push('unusual_quantity')
   return reasons
 }

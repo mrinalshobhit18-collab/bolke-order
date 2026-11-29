@@ -1,0 +1,72 @@
+{
+  "name": "generalise-repeated-number",
+  "lang": "hi",
+  "text": "ek Surf ek kilo",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "ek Surf ek kilo",
+        "phrase": "Surf",
+        "quantity": 1,
+        "unit": "kg",
+        "count": 1,
+        "price_rupees": null,
+        "matched_product_id": "surf-excel",
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "Surf",
+        "measure": {
+          "value": 1,
+          "unit": "kg"
+        },
+        "count": 1,
+        "countUnit": null,
+        "status": "unique",
+        "variantIds": [
+          "surf-excel--1kg"
+        ],
+        "confirmReasons": []
+      }
+    ]
+  },
+  "knownLimitation": {
+    "note": "openai/gpt-oss-120b left out a spoken number (one live run, 2026-11-29). The live case must keep failing until the model returns it.",
+    "observedReply": {
+      "intent": "add_items",
+      "items": [
+        {
+          "spoken_text": "ek Surf ek kilo",
+          "phrase": "Surf",
+          "quantity": 1,
+          "unit": "kg",
+          "count": null,
+          "price_rupees": null,
+          "matched_product_id": "surf-excel",
+          "confidence": 0.96
+        }
+      ],
+      "customer": {
+        "name": null,
+        "phone": null
+      },
+      "answer": null,
+      "removal_reason": null
+    },
+    "confirmReasons": [
+      "unclear_quantity"
+    ]
+  }
+}

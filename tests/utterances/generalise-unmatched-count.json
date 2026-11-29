@@ -1,0 +1,42 @@
+{
+  "name": "generalise-unmatched-count",
+  "lang": "hi",
+  "text": "chaar jhadu",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "chaar jhadu",
+        "phrase": "jhadu",
+        "quantity": 4,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "jhadu",
+        "measure": null,
+        "count": 4,
+        "countUnit": null,
+        "status": "none",
+        "variantIds": [],
+        "confirmReasons": [
+          "not_unique"
+        ]
+      }
+    ]
+  }
+}

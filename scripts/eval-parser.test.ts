@@ -5,7 +5,7 @@
  *
  * The key must already be in the environment. Settings:
  *   EVAL_RUNS=2    repeat each sentence, to check that phrases stay the same
- *   EVAL_ONLY=atta only run cases whose name contains this
+ *   EVAL_ONLY=atta,dozen only run cases whose name contains one of these
  */
 import { describe, expect, it, vi } from 'vitest'
 import { resolveProvider } from '../api/_llm'
@@ -13,6 +13,7 @@ import { EXAMPLES } from '../api/_prompt'
 import { POST } from '../api/parse'
 import { parseOrder } from '../src/parser/parser'
 import { resolveItems } from '../src/parser/resolve'
+import { safeguardDifferences, selectCases } from './eval-compare'
 import { setup } from '../tests/catalogue/helpers'
 import { addOwnerProducts, loadUtterances, type UtteranceCase } from '../tests/parser/helpers'
 
@@ -20,7 +21,9 @@ import { addOwnerProducts, loadUtterances, type UtteranceCase } from '../tests/p
 const TOKENS_PER_MINUTE = 8_000
 const RUNS = Math.max(1, Number(process.env.EVAL_RUNS) || 1)
 const ONLY = process.env.EVAL_ONLY ?? ''
-const configured = resolveProvider(process.env).ok
+const provider = resolveProvider(process.env)
+const configured = provider.ok
+const API_KEY = provider.ok ? provider.config.apiKey : ''
 /** The model is shown these, so passing them proves little. */
 const IN_PROMPT = new Set(EXAMPLES.map((example) => example.text))
 
@@ -29,16 +32,44 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 const tokenCounts: number[] = []
 let lastTokens = 0
 
-/** Reads token use from the provider's replies as they pass through. */
-function countTokens(): void {
+/** What the provider sent for the current run, one entry for each request. */
+const rawReplies: string[] = []
+
+/** Request headers are never recorded. This also covers a key echoed back. */
+const record = (reply: string) => rawReplies.push(reply.replaceAll(API_KEY, '[key removed]'))
+
+interface ProviderBody {
+  usage?: { total_tokens?: number }
+  choices?: Array<{ message?: { content?: unknown } }>
+}
+
+/** Reads token use and the model's text from replies as they pass through. */
+function watchProvider(): void {
   const send = globalThis.fetch
   vi.stubGlobal('fetch', async (...args: Parameters<typeof fetch>) => {
-    const response = await send(...args)
-    if (response.ok) {
-      const body = (await response.clone().json()) as { usage?: { total_tokens?: number } }
+    let response: Response
+    try {
+      response = await send(...args)
+    } catch (error) {
+      record(`(no reply: ${String(error)})`)
+      throw error
+    }
+    const text = await response.clone().text()
+    if (!response.ok) {
+      record(`(HTTP ${response.status}) ${text}`)
+      return response
+    }
+    let content: unknown
+    try {
+      const body = JSON.parse(text) as ProviderBody
       lastTokens = body.usage?.total_tokens ?? 0
       tokenCounts.push(lastTokens)
+      content = body.choices?.[0]?.message?.content
+    } catch {
+      content = undefined
     }
+    // The model's own text, exactly as sent. Otherwise the whole reply.
+    record(typeof content === 'string' ? content : `(no model text) ${text}`)
     return response
   })
 }
@@ -54,7 +85,7 @@ async function parseLive({ text, lang }: UtteranceCase) {
   return call()
 }
 
-/** What differs from the expected result. Confidence is not compared. */
+/** What differs from the expected result. Confidence scores are not compared. */
 async function differences(test: UtteranceCase) {
   const result = await parseLive(test)
   if (!result.ok) return { problems: [`error: ${result.error.code}`], phrases: '' }
@@ -86,7 +117,11 @@ async function differences(test: UtteranceCase) {
     if (want.pricePaise !== undefined) {
       compare(`item ${index} price`, got?.pricePaise, want.pricePaise)
     }
-    const lookup = resolved.ok ? resolved.items[index]?.lookup : undefined
+    const item = resolved.ok ? resolved.items[index] : undefined
+    const lookup = item?.lookup
+    for (const problem of safeguardDifferences(want, got, item?.confirmReasons)) {
+      problems.push(`item ${index} ${problem}`)
+    }
     if (want.status) {
       compare(`item ${index} status`, lookup?.status, want.status)
       compare(`item ${index} candidates`, lookup && listVariants(lookup), want.variantIds)
@@ -98,12 +133,9 @@ async function differences(test: UtteranceCase) {
 
 describe.skipIf(!configured)('live parser evaluation', () => {
   it('reads the test sentences as expected', async () => {
-    countTokens()
-    // Cases that expect an error use a deliberately bad reply, so a live model
-    // has nothing to match.
-    const cases = loadUtterances().filter(
-      (test) => !test.expected.error && test.name.includes(ONLY),
-    )
+    // First, so that a filter matching nothing fails before any request.
+    const cases = selectCases(loadUtterances(), ONLY)
+    watchProvider()
     const failures: string[] = []
     const unstable: string[] = []
 
@@ -111,11 +143,22 @@ describe.skipIf(!configured)('live parser evaluation', () => {
       const seen = new Set<string>()
       for (let run = 0; run < RUNS; run += 1) {
         lastTokens = 0
+        rawReplies.length = 0
         const { problems, phrases } = await differences(test)
         seen.add(phrases)
         for (const problem of problems) failures.push(`${test.name}: ${problem}`)
-        const note = IN_PROMPT.has(test.text) ? ' [also a prompt example]' : ''
+        // A label only: a known limitation still fails the run.
+        const note =
+          (IN_PROMPT.has(test.text) ? ' [also a prompt example]' : '') +
+          (test.knownLimitation ? ' [known model limitation]' : '')
         console.log(`${problems.length ? 'FAIL' : 'ok  '} ${test.name} (${lastTokens} tokens)${note}`)
+        if (problems.length) {
+          console.log(`     text: ${test.text}`)
+          for (const problem of problems) console.log(`     problem: ${problem}`)
+          rawReplies.forEach((reply, index) => {
+            console.log(`     raw reply ${index + 1} of ${rawReplies.length}:\n${reply}`)
+          })
+        }
         await pause((lastTokens / TOKENS_PER_MINUTE) * 60_000)
       }
       if (seen.size > 1) unstable.push(`${test.name}: ${[...seen].join('  /  ')}`)

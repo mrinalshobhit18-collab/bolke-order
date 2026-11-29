@@ -23,3 +23,4 @@ Full spec: @SPEC.md
 - Parser lives in src/parser/parser.ts. All changes need a test in tests/utterances/.
 - After each milestone: run tests, run build, then commit.
 - One feature per session. Use /clear between milestones.
+- When resolve flags unclear_quantity, M3 must ask the owner for the quantity before accepting quantityFor's default. Never auto-use the default on a flagged item.

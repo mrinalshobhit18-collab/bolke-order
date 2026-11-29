@@ -1,8 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { CatalogueDB } from '../../src/catalogue/db'
 import type { ParsedItem, ParsedOrder } from '../../src/parser/contract'
+import { parseOrder } from '../../src/parser/parser'
 import { quantityFor, resolveItems } from '../../src/parser/resolve'
 import { GOLD_2L, SAFOLA_2L, TOTAL_2L, setup, variantIds } from '../catalogue/helpers'
+import { fakeFetch, jsonResponse, wireItem, wireResponse } from './helpers'
 
 function item(overrides: Partial<ParsedItem> = {}): ParsedItem {
   return {
@@ -155,6 +157,26 @@ describe('resolveItems', () => {
     expect(result).toEqual({ ok: false, error: { code: 'catalogue_error' } })
   })
 
+  it('asks about an unsure reply even when the match is unique', async () => {
+    const text = 'ek kilo chini shayad'
+    const reply = wireResponse({
+      items: [wireItem({ spoken_text: 'ek kilo chini', confidence: 0.5 })],
+    })
+    const parsed = await parseOrder(
+      { text, lang: 'hi' },
+      { fetch: fakeFetch(jsonResponse(reply)).fetch },
+    )
+    if (!parsed.ok) throw new Error(parsed.error.code)
+    const { repository } = await setup()
+
+    const result = await resolveItems(parsed.order, repository)
+
+    expect(result).toMatchObject({
+      ok: true,
+      items: [{ lookup: { status: 'unique' }, confirmReasons: ['low_confidence'] }],
+    })
+  })
+
   it.each<[string, Partial<ParsedItem>, boolean]>([
     ['confidence below 0.7', { confidence: 0.69 }, true],
     ['confidence of 0.7', { confidence: 0.7 }, false],
@@ -179,6 +201,81 @@ describe('resolveItems', () => {
     const result = await resolveOne(repository, item(overrides))
 
     expect(result.confirmReasons.includes('unusual_quantity')).toBe(flagged)
+  })
+})
+
+describe('a number the model may have dropped', () => {
+  type Said = [spokenText: string, phrase: string, extra?: Partial<ParsedItem>]
+  const kg = { measure: { value: 1, unit: 'kg' } } as const
+  const litres = { measure: { value: 2, unit: 'l' } } as const
+
+  /** The `unclear_quantity` flags raised, which must come with no other change. */
+  async function flags([spokenText, phrase, extra]: Said, intent: ParsedOrder['intent']) {
+    const { repository } = await setup()
+    const parsed = item({ spokenText, phrase, ...extra })
+    const result = await resolveItems(
+      order([structuredClone(parsed)], { intent }),
+      repository,
+    )
+    if (!result.ok || !result.items[0]) throw new Error('expected one resolved item')
+    // It only asks: no number is filled in.
+    expect(result.items[0].item).toEqual(parsed)
+    return result.items[0].confirmReasons.filter((reason) => reason === 'unclear_quantity')
+  }
+
+  it.each<Said>([
+    // No count or size, but more words than the product.
+    ['ek agarbatti', 'agarbatti'],
+    ['do peela biscuit', 'peela biscuit'],
+    ['agarbatti ek', 'agarbatti'],
+    ['ek Parle-G', 'Parle-G'],
+    ['ek chini wala', 'chini'],
+    // A size with no count, and words on both sides of the product.
+    ['do Safola do litre', 'Safola', litres],
+    ['ek Surf ek kilo', 'Surf', kg],
+    ['do Safola do litre wala', 'Safola', litres],
+  ])('asks about "%s"', async (...said) => {
+    for (const intent of ['add_items', 'change_quantity'] as const) {
+      expect(await flags(said, intent), intent).toEqual(['unclear_quantity'])
+    }
+  })
+
+  it.each<Said>([
+    ['agarbatti', 'agarbatti'],
+    ['Parle G', 'Parle-G'],
+    ['Safola wala', 'Safola'],
+    ['Safola waala wali', 'Safola'],
+    ['सफोला वाला', 'सफोला'],
+    ['ek kilo chini', 'chini', kg],
+    ['chini do kilo', 'chini', kg],
+    ['Safola do litre wala', 'Safola', litres],
+    // A particle is not a word on that side.
+    ['wala Safola do litre', 'Safola', litres],
+    ['ek kilo chini wala', 'chini', kg],
+    // A count was returned, so nothing seems to be missing.
+    ['do Parle-G', 'Parle-G', { count: 2 }],
+    ['do Safola do litre', 'Safola', { ...litres, count: 2 }],
+  ])('does not ask about "%s"', async (...said) => {
+    expect(await flags(said, 'add_items')).toEqual([])
+  })
+
+  it('does not check the quantity of a removal', async () => {
+    expect(await flags(['ek agarbatti', 'agarbatti'], 'remove_item')).toEqual([])
+    expect(await flags(['do Safola do litre', 'Safola', litres], 'remove_item')).toEqual([])
+  })
+
+  it('flags only once when the amount is also unclear for another reason', async () => {
+    // Litres of a loose item sold by weight, with words on both sides.
+    expect(await flags(['do chini do litre', 'chini', litres], 'add_items')).toEqual([
+      'unclear_quantity',
+    ])
+  })
+
+  it('asks about a match that only the parser proposed', async () => {
+    const proposal = { productId: 'clinic-plus' }
+    const said: Said = ['do Clinic shampoo', 'Clinic shampoo', { proposal }]
+
+    expect(await flags(said, 'add_items')).toEqual(['unclear_quantity'])
   })
 })
 

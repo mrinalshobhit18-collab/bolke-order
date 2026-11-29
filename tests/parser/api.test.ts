@@ -1,10 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resolveProvider } from '../../api/_llm'
-import { EXAMPLES, catalogueLines } from '../../api/_prompt'
+import { EXAMPLES, buildMessages, catalogueLines } from '../../api/_prompt'
 import { POST } from '../../api/parse'
 import { SEED_PRODUCTS } from '../../src/catalogue/seed/products'
+import { parseOrder } from '../../src/parser/parser'
+import { resolveItems } from '../../src/parser/resolve'
 import { validateResponse } from '../../src/parser/validate'
-import { fakeFetch, jsonResponse, wireResponse } from './helpers'
+import { setup } from '../catalogue/helpers'
+import { fakeFetch, jsonResponse, loadUtterances, wireResponse } from './helpers'
 
 const KEY = 'test-key-not-real'
 
@@ -106,6 +109,91 @@ describe('prompt', () => {
     for (const { text, response } of EXAMPLES) {
       expect(validateResponse(response, text), text).toMatchObject({ ok: true })
     }
+  })
+})
+
+describe('prompt examples', () => {
+  async function resolveExample(text: string) {
+    const example = EXAMPLES.find((candidate) => candidate.text === text)
+    if (!example) throw new Error(`no example: ${text}`)
+    const result = await parseOrder(example, {
+      fetch: fakeFetch(jsonResponse(example.response)).fetch,
+    })
+    if (!result.ok) throw new Error(result.error.code)
+    const { repository } = await setup()
+    const resolved = await resolveItems(result.order, repository)
+    if (!resolved.ok) throw new Error(resolved.error.code)
+    return { order: result.order, items: resolved.items }
+  }
+
+  it('shows a partial name proposed with its bare count', async () => {
+    const { items } = await resolveExample('do Parle')
+
+    expect(items[0]?.item).toMatchObject({ count: 2, proposal: { productId: 'parle-g' } })
+    expect(items[0]?.lookup).toMatchObject({
+      status: 'needs_confirmation',
+      reason: 'unverified_match',
+    })
+  })
+
+  it('shows a count said beside a pack size', async () => {
+    const { items } = await resolveExample('char Maggi sattar gram wala')
+
+    expect(items[0]?.item).toMatchObject({ count: 4, measure: { value: 70, unit: 'g' } })
+  })
+
+  it('shows a "karo" edit as change_quantity', async () => {
+    const { order } = await resolveExample('Parle-G paanch karo')
+
+    expect(order).toMatchObject({ intent: 'change_quantity', items: [{ count: 5 }] })
+  })
+
+  it('shows Bengali script copied as spoken', async () => {
+    const { items } = await resolveExample('দুই কেজি চাল, তিনটে ম্যাগি')
+
+    expect(items.map(({ lookup }) => lookup.status)).toEqual(['unique', 'unique'])
+  })
+
+  it('shows an unmatched item keeping its spoken count', async () => {
+    const { items } = await resolveExample('paanch mombatti')
+
+    expect(items[0]?.item).toMatchObject({ count: 5, countUnit: null, proposal: null })
+    expect(items[0]?.lookup.status).toBe('none')
+  })
+
+  it('shows both numbers kept when they are the same', async () => {
+    const { items } = await resolveExample('teen sarson tel teen litre')
+
+    expect(items[0]?.item).toMatchObject({ count: 3, measure: { value: 3, unit: 'l' } })
+  })
+
+  it('shows a new weight with "kar do" as change_quantity', async () => {
+    const { order } = await resolveExample('namak teen kilo kar do')
+
+    expect(order).toMatchObject({
+      intent: 'change_quantity',
+      items: [{ measure: { value: 3, unit: 'kg' } }],
+    })
+  })
+
+  it.each([
+    'A bare number goes in quantity, with unit null',
+    'even when matched_product_id is null',
+    'even if both numbers are the same',
+    'is change_quantity, not add_items',
+  ])('states the rule: %s', (rule) => {
+    const system = buildMessages('x', 'hi')[0]?.content.replace(/\s+/g, ' ')
+
+    expect(system).toContain(rule)
+  })
+
+  it('does not copy a sentence the evaluation added examples for', () => {
+    const fixed = ['parser-only', 'count-and-pack', 'change-quantity', 'bengali', 'no-match', 'vague']
+    const texts = loadUtterances()
+      .filter(({ name }) => fixed.some((part) => name.includes(part)))
+      .map(({ text }) => text)
+
+    expect(EXAMPLES.filter(({ text }) => texts.includes(text))).toEqual([])
   })
 })
 

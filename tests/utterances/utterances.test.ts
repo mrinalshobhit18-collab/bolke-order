@@ -16,6 +16,39 @@ describe('typed utterances', () => {
     expect(cases.length).toBeGreaterThanOrEqual(30)
   })
 
+  const limited = cases.filter((testCase) => testCase.knownLimitation)
+
+  it('records the known model limitations without lowering what is expected', () => {
+    expect(limited.map((testCase) => testCase.name)).toEqual([
+      'count-and-pack-size',
+      'generalise-repeated-number',
+      'no-match',
+      'vague-description-not-guessed',
+    ])
+    for (const { expected, knownLimitation } of limited) {
+      // A correct reply still has the number that the observed one left out.
+      expect(expected.items[0]?.count).toEqual(expect.any(Number))
+      expect(knownLimitation?.observedReply.items[0]?.count).toBeNull()
+    }
+  })
+
+  it.each(limited)(
+    '$name: asks about the reply the real model sent',
+    async ({ text, lang, knownLimitation }) => {
+      const server = fakeFetch(jsonResponse(knownLimitation?.observedReply))
+      const result = await parseOrder({ text, lang }, { fetch: server.fetch })
+      if (!result.ok) throw new Error(result.error.code)
+      const { repository } = await setup()
+
+      const resolved = await resolveItems(result.order, repository)
+
+      if (!resolved.ok) throw new Error(resolved.error.code)
+      expect(resolved.items[0]?.confirmReasons).toEqual(knownLimitation?.confirmReasons)
+      // The missing number is never guessed.
+      expect(resolved.items[0]?.item.count).toBeNull()
+    },
+  )
+
   it.each(cases)('$name: $text', async (testCase) => {
     const { text, lang, ownerProducts, modelResponse, expected } = testCase
     const server = fakeFetch(jsonResponse(modelResponse))

@@ -1,0 +1,71 @@
+{
+  "name": "vague-description-not-guessed",
+  "lang": "hi",
+  "text": "do peela biscuit",
+  "modelResponse": {
+    "intent": "add_items",
+    "items": [
+      {
+        "spoken_text": "do peela biscuit",
+        "phrase": "peela biscuit",
+        "quantity": 2,
+        "unit": null,
+        "count": null,
+        "price_rupees": null,
+        "matched_product_id": null,
+        "confidence": 0.95
+      }
+    ],
+    "customer": {
+      "name": null,
+      "phone": null
+    },
+    "answer": null,
+    "removal_reason": null
+  },
+  "expected": {
+    "intent": "add_items",
+    "items": [
+      {
+        "phrase": "peela biscuit",
+        "measure": null,
+        "count": 2,
+        "countUnit": null,
+        "status": "none",
+        "variantIds": [],
+        "confirmReasons": [
+          "not_unique"
+        ]
+      }
+    ]
+  },
+  "knownLimitation": {
+    "note": "openai/gpt-oss-120b left out a spoken number (one live run, 2026-11-29). The live case must keep failing until the model returns it.",
+    "observedReply": {
+      "intent": "add_items",
+      "items": [
+        {
+          "spoken_text": "do peela biscuit",
+          "phrase": "peela biscuit",
+          "quantity": null,
+          "unit": null,
+          "count": null,
+          "price_rupees": null,
+          "matched_product_id": null,
+          "confidence": 0.4
+        }
+      ],
+      "customer": {
+        "name": null,
+        "phone": null
+      },
+      "answer": null,
+      "removal_reason": null
+    },
+    "confirmReasons": [
+      "not_unique",
+      "low_confidence",
+      "unclear_quantity"
+    ]
+  }
+}

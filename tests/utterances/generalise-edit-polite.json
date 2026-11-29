@@ -1,19 +1,19 @@
 {
-  "name": "low-confidence-unique",
+  "name": "generalise-edit-polite",
   "lang": "hi",
-  "text": "ek kilo chini shayad",
+  "text": "chawal paanch kilo kar dijiye",
   "modelResponse": {
-    "intent": "add_items",
+    "intent": "change_quantity",
     "items": [
       {
-        "spoken_text": "ek kilo chini",
-        "phrase": "chini",
-        "quantity": 1,
+        "spoken_text": "chawal paanch kilo",
+        "phrase": "chawal",
+        "quantity": 5,
         "unit": "kg",
         "count": null,
         "price_rupees": null,
-        "matched_product_id": null,
-        "confidence": 0.5
+        "matched_product_id": "rice",
+        "confidence": 0.95
       }
     ],
     "customer": {
@@ -24,23 +24,21 @@
     "removal_reason": null
   },
   "expected": {
-    "intent": "add_items",
+    "intent": "change_quantity",
     "items": [
       {
-        "phrase": "chini",
+        "phrase": "chawal",
         "measure": {
-          "value": 1,
+          "value": 5,
           "unit": "kg"
         },
         "count": null,
         "countUnit": null,
         "status": "unique",
         "variantIds": [
-          "sugar--1kg"
+          "rice--1kg"
         ],
-        "confirmReasons": [
-          "low_confidence"
-        ]
+        "confirmReasons": []
       }
     ]
   }

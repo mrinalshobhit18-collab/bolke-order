@@ -94,6 +94,91 @@ export const EXAMPLES: ReadonlyArray<{ lang: LangCode; text: string; response: W
   },
   {
     lang: 'hi',
+    text: 'do Parle',
+    response: reply({
+      intent: 'add_items',
+      items: [
+        // Part of a name that fits one product: propose it. The owner confirms.
+        item('do Parle', 'Parle', { quantity: 2, matched_product_id: 'parle-g', confidence: 0.75 }),
+      ],
+    }),
+  },
+  {
+    lang: 'hi',
+    text: 'char Maggi sattar gram wala',
+    response: reply({
+      intent: 'add_items',
+      items: [
+        item('char Maggi sattar gram wala', 'Maggi', {
+          quantity: 70,
+          unit: 'g',
+          count: 4,
+          matched_product_id: 'maggi',
+        }),
+      ],
+    }),
+  },
+  {
+    lang: 'hi',
+    text: 'Parle-G paanch karo',
+    response: reply({
+      intent: 'change_quantity',
+      items: [
+        item('Parle-G paanch', 'Parle-G', { quantity: 5, matched_product_id: 'parle-g' }),
+      ],
+    }),
+  },
+  {
+    lang: 'hi',
+    text: 'namak teen kilo kar do',
+    response: reply({
+      intent: 'change_quantity',
+      items: [
+        item('namak teen kilo', 'namak', {
+          quantity: 3,
+          unit: 'kg',
+          matched_product_id: 'tata-salt',
+        }),
+      ],
+    }),
+  },
+  {
+    lang: 'hi',
+    text: 'paanch mombatti',
+    // Not in the catalogue: no ID, but the number is still recorded.
+    response: reply({
+      intent: 'add_items',
+      items: [item('paanch mombatti', 'mombatti', { quantity: 5 })],
+    }),
+  },
+  {
+    lang: 'hi',
+    text: 'teen sarson tel teen litre',
+    response: reply({
+      intent: 'add_items',
+      items: [
+        item('teen sarson tel teen litre', 'sarson tel', {
+          quantity: 3,
+          unit: 'l',
+          count: 3,
+          matched_product_id: 'fortune-mustard',
+        }),
+      ],
+    }),
+  },
+  {
+    lang: 'bn',
+    text: 'দুই কেজি চাল, তিনটে ম্যাগি',
+    response: reply({
+      intent: 'add_items',
+      items: [
+        item('দুই কেজি চাল', 'চাল', { quantity: 2, unit: 'kg', matched_product_id: 'rice' }),
+        item('তিনটে ম্যাগি', 'ম্যাগি', { quantity: 3, matched_product_id: 'maggi' }),
+      ],
+    }),
+  },
+  {
+    lang: 'hi',
     text: 'naya item, Vim bar, das rupaye',
     response: reply({
       intent: 'new_product',
@@ -122,6 +207,8 @@ function instructions(lang: LangCode): string {
     'place name. remove_item, change_quantity: edits to the list. new_product: a new item and',
     'its price. show_total, send_whatsapp, print: commands. unknown: chatter, nothing to do,',
     'or two different commands at once. Do not guess.',
+    'A product with a new number or amount, then "karo" or "kar do" (in any language, words',
+    'that mean "make it"), is change_quantity, not add_items.',
     '',
     'Rules for each item:',
     '- spoken_text: the part of the text about this item, copied exactly.',
@@ -131,8 +218,11 @@ function instructions(lang: LangCode): string {
     '- quantity and unit: the number said, as a number. Examples: aadha is 0.5, paav kilo is',
     `  250 g, dedh is 1.5, dhai is 2.5. unit is one of ${WIRE_UNITS.join(', ')} or null.`,
     '  Use "other" for any other unit, such as a sack or a bottle.',
+    '  A bare number goes in quantity, with unit null. Record every spoken number,',
+    '  including one, even when matched_product_id is null.',
     '- count: null, unless a number of items AND a weight or volume are both said. Then',
     '  quantity and unit hold the weight or volume, and count holds the number of items.',
+    '  Keep both, even if both numbers are the same.',
     '- price_rupees: only for new_product, otherwise null.',
     '- matched_product_id: an ID from the catalogue, or null if none or several fit.',
     '  Never invent an ID.',

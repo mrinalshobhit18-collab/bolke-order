@@ -23,6 +23,13 @@ export interface UtteranceCase {
   text: string
   /** Added to the catalogue first, for sizes the seed products do not have. */
   ownerProducts?: NewProductInput[]
+  /** A mistake the real model made. It does not change what is expected of it. */
+  knownLimitation?: {
+    note: string
+    observedReply: WireResponse
+    /** What the app must ask about when it gets that reply. */
+    confirmReasons: string[]
+  }
   /** Written by hand: a correct reply, or a bad one when `expected.error` is set. */
   modelResponse: WireResponse
   expected: {

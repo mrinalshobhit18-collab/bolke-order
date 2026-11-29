@@ -45,5 +45,34 @@
         "reason": "no_preference"
       }
     ]
+  },
+  "knownLimitation": {
+    "note": "openai/gpt-oss-120b left out a spoken number (one live run, 2026-11-29). The live case must keep failing until the model returns it.",
+    "observedReply": {
+      "intent": "add_items",
+      "items": [
+        {
+          "spoken_text": "do Safola do litre",
+          "phrase": "Safola",
+          "quantity": 2,
+          "unit": "l",
+          "count": null,
+          "price_rupees": null,
+          "matched_product_id": null,
+          "confidence": 0.6
+        }
+      ],
+      "customer": {
+        "name": null,
+        "phone": null
+      },
+      "answer": null,
+      "removal_reason": null
+    },
+    "confirmReasons": [
+      "not_unique",
+      "low_confidence",
+      "unclear_quantity"
+    ]
   }
 }
