@@ -9,7 +9,7 @@
 import { LANG_CODES, type LangCode } from '../../shared/languages'
 import type { SaleType, SeedProduct, Unit, Variant } from '../types'
 
-export const SEED_VERSION = 1
+export const SEED_VERSION = 2
 
 /** For each language: the local name first, then any other aliases. */
 type Terms = Record<LangCode, [string, ...string[]]>
@@ -100,7 +100,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Wheat Atta', ...ATTA.en],
   }),
   product('aashirvaad-atta', 'Aashirvaad', null, [variant('aashirvaad-atta--5kg', 5, 'kg', 265)], {
-    hi: ['आशीर्वाद आटा', 'आशीर्वाद', ...ATTA.hi],
+    hi: ['आशीर्वाद आटा', 'आशीर्वाद', ...ATTA.hi, 'आशिर्वाद', 'आशिर्वाद आटा'],
     bn: ['আশীর্বাদ আটা', 'আশীর্বাদ', ...ATTA.bn],
     mr: ['आशीर्वाद आटा', 'आशीर्वाद', ...ATTA.mr],
     te: ['ఆశీర్వాద్ ఆటా', 'ఆశీర్వాద్', ...ATTA.te],
@@ -110,7 +110,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['ആശീർവാദ് ആട്ട', 'ആശീർവാദ്', ...ATTA.ml],
     or: ['ଆଶୀର୍ବାଦ ଅଟା', 'ଆଶୀର୍ବାଦ', ...ATTA.or],
     pa: ['ਆਸ਼ੀਰਵਾਦ ਆਟਾ', 'ਆਸ਼ੀਰਵਾਦ', ...ATTA.pa],
-    en: ['Aashirvaad Atta', 'aashirvaad', ...ATTA.en],
+    en: ['Aashirvaad Atta', 'aashirvaad', ...ATTA.en, 'aashirwad', 'ashirvad', 'ashirwad', 'aashirvad atta', 'aashirwad atta'],
   }),
   product('toor-dal', null, null, [variant('toor-dal--1kg', 1, 'kg', 160, 'loose')], {
     hi: ['तूर दाल', 'अरहर दाल', 'toor dal', 'arhar dal'],
@@ -228,7 +228,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
       variant('safola-gold--5l', 5, 'l', 900),
     ],
     {
-      hi: ['सफोला गोल्ड', 'सफोला'],
+      hi: ['सफोला गोल्ड', 'सफोला', 'सैफोला', 'सैफोला गोल्ड', 'सफ़ोला', 'सफ़ोला गोल्ड', 'सैफ़ोला', 'सैफ़ोला गोल्ड', 'साफोला'],
       bn: ['সাফোলা গোল্ড', 'সাফোলা'],
       mr: ['सफोला गोल्ड', 'सफोला'],
       te: ['సఫోలా గోల్డ్', 'సఫోలా'],
@@ -238,7 +238,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
       ml: ['സഫോള ഗോൾഡ്', 'സഫോള'],
       or: ['ସଫୋଲା ଗୋଲ୍ଡ', 'ସଫୋଲା'],
       pa: ['ਸਫੋਲਾ ਗੋਲਡ', 'ਸਫੋਲਾ'],
-      en: ['Safola Gold', 'safola'],
+      en: ['Safola Gold', 'safola', 'saffola', 'saffola gold'],
     },
   ),
   product(
@@ -247,7 +247,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     'Total',
     [variant('safola-total--1l', 1, 'l', 210), variant('safola-total--2l', 2, 'l', 410)],
     {
-      hi: ['सफोला टोटल', 'सफोला'],
+      hi: ['सफोला टोटल', 'सफोला', 'सैफोला', 'सैफोला टोटल', 'सफ़ोला', 'सफ़ोला टोटल', 'सैफ़ोला', 'सैफ़ोला टोटल', 'साफोला'],
       bn: ['সাফোলা টোটাল', 'সাফোলা'],
       mr: ['सफोला टोटल', 'सफोला'],
       te: ['సఫోలా టోటల్', 'సఫోలా'],
@@ -257,11 +257,11 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
       ml: ['സഫോള ടോട്ടൽ', 'സഫോള'],
       or: ['ସଫୋଲା ଟୋଟାଲ', 'ସଫୋଲା'],
       pa: ['ਸਫੋਲਾ ਟੋਟਲ', 'ਸਫੋਲਾ'],
-      en: ['Safola Total', 'safola'],
+      en: ['Safola Total', 'safola', 'saffola', 'saffola total'],
     },
   ),
   product('fortune-sunflower', 'Fortune', 'Sunflower', [variant('fortune-sunflower--1l', 1, 'l', 145)], {
-    hi: ['फॉर्च्यून सूरजमुखी तेल', 'fortune sunflower'],
+    hi: ['फॉर्च्यून सूरजमुखी तेल', 'fortune sunflower', 'फॉर्चून सूरजमुखी तेल'],
     bn: ['ফরচুন সূর্যমুখী তেল'],
     mr: ['फॉर्च्यून सूर्यफूल तेल'],
     te: ['ఫార్చ్యూన్ సన్‌ఫ్లవర్ ఆయిల్'],
@@ -274,7 +274,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Fortune Sunflower Oil', 'fortune sunflower', 'sunflower oil'],
   }),
   product('fortune-mustard', 'Fortune', 'Mustard', [variant('fortune-mustard--1l', 1, 'l', 175)], {
-    hi: ['फॉर्च्यून सरसों तेल', 'सरसों तेल', 'sarson tel'],
+    hi: ['फॉर्च्यून सरसों तेल', 'सरसों तेल', 'sarson tel', 'फॉर्चून सरसों तेल'],
     bn: ['ফরচুন সরষের তেল', 'সরষের তেল', 'sorsher tel'],
     mr: ['फॉर्च्यून मोहरी तेल', 'मोहरीचे तेल'],
     te: ['ఫార్చ్యూన్ ఆవ నూనె', 'ఆవ నూనె'],
@@ -287,7 +287,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Fortune Mustard Oil', 'fortune mustard', 'mustard oil'],
   }),
   product('amul-ghee', 'Amul', 'Ghee', [variant('amul-ghee--500ml', 500, 'ml', 325)], {
-    hi: ['अमूल घी', 'घी', 'ghee'],
+    hi: ['अमूल घी', 'घी', 'ghee', 'अमुल घी'],
     bn: ['আমুল ঘি', 'ঘি'],
     mr: ['अमूल तूप', 'तूप', 'toop'],
     te: ['అమూల్ నెయ్యి', 'నెయ్యి', 'neyyi'],
@@ -297,7 +297,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['അമൂൽ നെയ്യ്', 'നെയ്യ്'],
     or: ['ଅମୁଲ ଘିଅ', 'ଘିଅ'],
     pa: ['ਅਮੂਲ ਘਿਓ', 'ਘਿਓ'],
-    en: ['Amul Ghee', 'ghee'],
+    en: ['Amul Ghee', 'ghee', 'amool ghee'],
   }),
 
   // Salt and spices
@@ -369,7 +369,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
 
   // Biscuits and snacks
   product('parle-g', 'Parle', 'G', [variant('parle-g--1packet', 1, 'packet', 10)], {
-    hi: ['पारले-जी'],
+    hi: ['पारले-जी', 'पार्ले-जी', 'पारलेजी', 'पार्लेजी'],
     bn: ['পার্লে-জি'],
     mr: ['पारले-जी'],
     te: ['పార్లే-జి'],
@@ -379,10 +379,10 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['പാർലെ-ജി'],
     or: ['ପାର୍ଲେ-ଜି'],
     pa: ['ਪਾਰਲੇ-ਜੀ'],
-    en: ['Parle-G', 'parle ji'],
+    en: ['Parle-G', 'parle ji', 'parleg', 'parleji'],
   }),
   product('good-day', 'Britannia', 'Good Day', [variant('good-day--1packet', 1, 'packet', 20)], {
-    hi: ['गुड डे'],
+    hi: ['गुड डे', 'गुडडे'],
     bn: ['গুড ডে'],
     mr: ['गुड डे'],
     te: ['గుడ్ డే'],
@@ -392,10 +392,10 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['ഗുഡ് ഡേ'],
     or: ['ଗୁଡ୍ ଡେ'],
     pa: ['ਗੁੱਡ ਡੇ'],
-    en: ['Britannia Good Day', 'good day'],
+    en: ['Britannia Good Day', 'good day', 'goodday', 'britania good day'],
   }),
   product('marie-gold', 'Britannia', 'Marie Gold', [variant('marie-gold--1packet', 1, 'packet', 30)], {
-    hi: ['मैरी गोल्ड'],
+    hi: ['मैरी गोल्ड', 'मारी गोल्ड'],
     bn: ['মেরি গোল্ড'],
     mr: ['मारी गोल्ड'],
     te: ['మేరీ గోల్డ్'],
@@ -405,10 +405,10 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['മേരി ഗോൾഡ്'],
     or: ['ମେରୀ ଗୋଲ୍ଡ'],
     pa: ['ਮੈਰੀ ਗੋਲਡ'],
-    en: ['Britannia Marie Gold', 'marie gold', 'marie'],
+    en: ['Britannia Marie Gold', 'marie gold', 'marie', 'mari gold', 'britania marie gold'],
   }),
   product('maggi', 'Maggi', null, [variant('maggi--70g', 70, 'g', 14)], {
-    hi: ['मैगी'],
+    hi: ['मैगी', 'मेगी', 'मैग्गी'],
     bn: ['ম্যাগি'],
     mr: ['मॅगी'],
     te: ['మ్యాగీ'],
@@ -418,7 +418,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['മാഗി'],
     or: ['ମ୍ୟାଗି'],
     pa: ['ਮੈਗੀ'],
-    en: ['Maggi'],
+    en: ['Maggi', 'maggie', 'magi'],
   }),
 
   // Drinks and dairy
@@ -436,7 +436,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Tata Tea Premium', 'tata tea', 'tea powder'],
   }),
   product('red-label', 'Brooke Bond', 'Red Label', [variant('red-label--250g', 250, 'g', 150)], {
-    hi: ['रेड लेबल', 'चाय पत्ती', 'chai patti'],
+    hi: ['रेड लेबल', 'चाय पत्ती', 'chai patti', 'रेडलेबल'],
     bn: ['রেড লেবেল', 'চা পাতা'],
     mr: ['रेड लेबल', 'चहा पावडर'],
     te: ['రెడ్ లేబుల్', 'టీ పొడి'],
@@ -446,10 +446,10 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['റെഡ് ലേബൽ', 'ചായപ്പൊടി'],
     or: ['ରେଡ୍ ଲେବଲ', 'ଚା ପତ୍ତି'],
     pa: ['ਰੈੱਡ ਲੇਬਲ', 'ਚਾਹ ਪੱਤੀ'],
-    en: ['Red Label', 'tea powder'],
+    en: ['Red Label', 'tea powder', 'redlabel'],
   }),
   product('nescafe-classic', 'Nescafé', 'Classic', [variant('nescafe-classic--50g', 50, 'g', 175)], {
-    hi: ['नेस्कैफे', 'कॉफी'],
+    hi: ['नेस्कैफे', 'कॉफी', 'नेसकैफे', 'नेस्कैफ़े'],
     bn: ['নেসক্যাফে', 'কফি'],
     mr: ['नेस्कॅफे', 'कॉफी'],
     te: ['నెస్కేఫ్', 'కాఫీ'],
@@ -459,10 +459,10 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['നെസ്കഫെ', 'കാപ്പി'],
     or: ['ନେସ୍କାଫେ', 'କଫି'],
     pa: ['ਨੈਸਕੈਫੇ', 'ਕੌਫੀ'],
-    en: ['Nescafé Classic', 'nescafe', 'coffee'],
+    en: ['Nescafé Classic', 'nescafe', 'coffee', 'nescafé', 'nescafe classic', 'nes cafe'],
   }),
   product('amul-butter', 'Amul', 'Butter', [variant('amul-butter--100g', 100, 'g', 62)], {
-    hi: ['अमूल बटर', 'मक्खन', 'makkhan'],
+    hi: ['अमूल बटर', 'मक्खन', 'makkhan', 'अमुल बटर'],
     bn: ['আমুল মাখন', 'মাখন'],
     mr: ['अमूल बटर', 'लोणी'],
     te: ['అమూల్ బటర్', 'వెన్న'],
@@ -472,7 +472,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['അമൂൽ വെണ്ണ', 'വെണ്ണ'],
     or: ['ଅମୁଲ ବଟର', 'ଲହୁଣୀ'],
     pa: ['ਅਮੂਲ ਮੱਖਣ', 'ਮੱਖਣ'],
-    en: ['Amul Butter', 'butter'],
+    en: ['Amul Butter', 'butter', 'amool butter'],
   }),
 
   // Personal care
@@ -490,7 +490,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Lux Soap', 'lux'],
   }),
   product('lifebuoy-soap', 'Lifebuoy', null, [variant('lifebuoy-soap--100g', 100, 'g', 35)], {
-    hi: ['लाइफबॉय साबुन', 'लाइफबॉय'],
+    hi: ['लाइफबॉय साबुन', 'लाइफबॉय', 'लाइफ बॉय'],
     bn: ['লাইফবয় সাবান', 'লাইফবয়'],
     mr: ['लाइफबॉय साबण', 'लाइफबॉय'],
     te: ['లైఫ్‌బాయ్ సబ్బు', 'లైఫ్‌బాయ్'],
@@ -500,10 +500,10 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['ലൈഫ്ബോയ് സോപ്പ്', 'ലൈഫ്ബോയ്'],
     or: ['ଲାଇଫବୟ ସାବୁନ', 'ଲାଇଫବୟ'],
     pa: ['ਲਾਈਫਬੁਆਏ ਸਾਬਣ', 'ਲਾਈਫਬੁਆਏ'],
-    en: ['Lifebuoy Soap', 'lifebuoy'],
+    en: ['Lifebuoy Soap', 'lifebuoy', 'lifeboy', 'life buoy'],
   }),
   product('colgate', 'Colgate', null, [variant('colgate--100g', 100, 'g', 65)], {
-    hi: ['कोलगेट'],
+    hi: ['कोलगेट', 'कॉलगेट'],
     bn: ['কোলগেট'],
     mr: ['कोलगेट'],
     te: ['కోల్గేట్'],
@@ -516,7 +516,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Colgate Toothpaste', 'colgate'],
   }),
   product('clinic-plus', 'Clinic Plus', null, [variant('clinic-plus--175ml', 175, 'ml', 120)], {
-    hi: ['क्लिनिक प्लस'],
+    hi: ['क्लिनिक प्लस', 'क्लीनिक प्लस'],
     bn: ['ক্লিনিক প্লাস'],
     mr: ['क्लिनिक प्लस'],
     te: ['క్లినిక్ ప్లస్'],
@@ -526,10 +526,10 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['ക്ലിനിക് പ്ലസ്'],
     or: ['କ୍ଲିନିକ ପ୍ଲସ'],
     pa: ['ਕਲੀਨਿਕ ਪਲੱਸ'],
-    en: ['Clinic Plus Shampoo', 'clinic plus'],
+    en: ['Clinic Plus Shampoo', 'clinic plus', 'clinicplus'],
   }),
   product('parachute-oil', 'Parachute', null, [variant('parachute-oil--200ml', 200, 'ml', 95)], {
-    hi: ['पैराशूट तेल', 'पैराशूट'],
+    hi: ['पैराशूट तेल', 'पैराशूट', 'पेराशूट', 'पैराशुट'],
     bn: ['প্যারাশুট তেল', 'প্যারাশুট'],
     mr: ['पॅराशूट तेल', 'पॅराशूट'],
     te: ['పారాచూట్ నూనె', 'పారాచూట్'],
@@ -542,7 +542,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Parachute Coconut Oil', 'parachute'],
   }),
   product('dettol-liquid', 'Dettol', null, [variant('dettol-liquid--125ml', 125, 'ml', 80)], {
-    hi: ['डेटॉल'],
+    hi: ['डेटॉल', 'डेटोल', 'डिटॉल'],
     bn: ['ডেটল'],
     mr: ['डेटॉल'],
     te: ['డెటాల్'],
@@ -552,12 +552,12 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['ഡെറ്റോൾ'],
     or: ['ଡେଟଲ'],
     pa: ['ਡੈਟੋਲ'],
-    en: ['Dettol Liquid', 'dettol'],
+    en: ['Dettol Liquid', 'dettol', 'detol'],
   }),
 
   // Household
   product('surf-excel', 'Surf Excel', null, [variant('surf-excel--1kg', 1, 'kg', 140)], {
-    hi: ['सर्फ एक्सेल', 'सर्फ'],
+    hi: ['सर्फ एक्सेल', 'सर्फ', 'सर्फ एक्सल'],
     bn: ['সার্ফ এক্সেল', 'সার্ফ'],
     mr: ['सर्फ एक्सेल', 'सर्फ'],
     te: ['సర్ఫ్ ఎక్సెల్', 'సర్ఫ్'],
@@ -567,7 +567,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     ml: ['സർഫ് എക്സൽ', 'സർഫ്'],
     or: ['ସର୍ଫ ଏକ୍ସେଲ', 'ସର୍ଫ'],
     pa: ['ਸਰਫ਼ ਐਕਸਲ', 'ਸਰਫ਼'],
-    en: ['Surf Excel', 'surf'],
+    en: ['Surf Excel', 'surf', 'surf excell', 'surf exel', 'surfexcel'],
   }),
   product('rin-bar', 'Rin', null, [variant('rin-bar--250g', 250, 'g', 25)], {
     hi: ['रिन साबुन', 'रिन'],
@@ -583,7 +583,7 @@ export const SEED_PRODUCTS: readonly SeedProduct[] = [
     en: ['Rin Bar', 'rin'],
   }),
   product('wheel-powder', 'Wheel', null, [variant('wheel-powder--1kg', 1, 'kg', 75)], {
-    hi: ['व्हील पाउडर', 'व्हील'],
+    hi: ['व्हील पाउडर', 'व्हील', 'व्हिल'],
     bn: ['হুইল পাউডার', 'হুইল'],
     mr: ['व्हील पावडर', 'व्हील'],
     te: ['వీల్ పౌడర్', 'వీల్'],
