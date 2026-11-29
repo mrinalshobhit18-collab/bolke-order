@@ -1,4 +1,5 @@
 import { formatPrice, t } from '../i18n'
+import { packingProgress } from '../order/packing'
 import { excludedCount, totalPaise } from '../order/pricing'
 import { LineCard } from './LineCard'
 import { MicButton } from './MicButton'
@@ -16,6 +17,7 @@ export function CounterList({ services }: { services: Services }) {
   const tab = tabs.find((item) => item.id === activeTabId)
   if (!tab) return null
   const excluded = excludedCount(tab.lines)
+  const packing = packingProgress(tab.lines)
 
   return (
     <main className="counter">
@@ -24,6 +26,15 @@ export function CounterList({ services }: { services: Services }) {
         <div className="total">
           <span>{t('total.label')}</span>
           <strong data-testid="total">{formatPrice(totalPaise(tab.lines))}</strong>
+          {packing.total > 0 && (
+            <small className="packed-progress" data-testid="packed-progress">
+              {packing.packed === 0 && t('packing.none')}
+              {packing.packed > 0 &&
+                packing.packed < packing.total &&
+                t('packing.some', { packed: packing.packed, total: packing.total })}
+              {packing.packed === packing.total && t('packing.all')}
+            </small>
+          )}
           {excluded > 0 && <small>{t('total.excluded', { count: excluded })}</small>}
         </div>
       </header>

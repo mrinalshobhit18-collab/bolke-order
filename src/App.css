@@ -114,6 +114,11 @@ header {
   color: var(--yellow);
 }
 
+/* Progress, not a warning: it overrides the yellow of `.total small`. */
+.total small.packed-progress {
+  color: var(--text);
+}
+
 .voice {
   padding-top: 12px;
 }
@@ -171,6 +176,13 @@ button.mic.recording {
   border-radius: 8px;
 }
 
+/* Quieter than a notice: nothing is wrong, and nothing is blocked. */
+.notice.packing-reminder {
+  margin-bottom: 8px;
+  background: var(--surface);
+  border-color: var(--border);
+}
+
 .lines {
   display: flex;
   flex-direction: column;
@@ -200,6 +212,31 @@ button.mic.recording {
 .card.unmatched {
   background: var(--red-bg);
   border-color: var(--red);
+}
+
+/*
+ * A packed card steps back, so that what is left stands out. No opacity: the
+ * buttons would look disabled.
+ */
+.card.accepted.packed {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.card.packed h2,
+.card.packed .line-quantity {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Never struck through: it would look taken off the bill. */
+.card.packed .line-price {
+  color: var(--muted);
+}
+
+/* Kept apart from Change quantity and Remove, to avoid a wrong tap. */
+button.pack-toggle {
+  margin: 4px 0 8px;
 }
 
 .card-head,

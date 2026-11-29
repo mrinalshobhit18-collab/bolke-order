@@ -7,6 +7,7 @@ import { sameName } from '../customers/match'
 import type { CustomerRepository } from '../customers/repository'
 import type { Customer } from '../customers/types'
 import { t } from '../i18n'
+import { packingProgress } from '../order/packing'
 import type { Tab } from '../order/types'
 import { buildParchi, parchiText, sendBlocker } from '../parchi/parchi'
 import { readPhone, whatsappLink } from '../parchi/whatsapp'
@@ -36,6 +37,8 @@ export function SendParchi({ tab, session, customers }: Props) {
 
   const [query, setQuery] = useState('')
   const [recent, setRecent] = useState(false)
+  /** Lasts only while the panel is open. */
+  const [reminderDismissed, setReminderDismissed] = useState(false)
   const book = useCustomers(customers, issuedAt !== null)
 
   const phone = readPhone(typed)
@@ -56,6 +59,9 @@ export function SendParchi({ tab, session, customers }: Props) {
   const parchi = buildParchi(tab.lines, issuedAt ?? new Date(0), customer?.name ?? null)
   const blocker = sendBlocker(tab, session)
   const text = parchiText(parchi)
+  /** Only a reminder to the owner. It must never be part of `blocker` or `href`. */
+  const packing = packingProgress(tab.lines)
+  const unpacked = packing.total - packing.packed
   const href =
     blocker || phone.kind === 'invalid' || searching || unlabelled.length > 0
       ? null
@@ -99,6 +105,22 @@ export function SendParchi({ tab, session, customers }: Props) {
         </button>
       ) : (
         <>
+          {unpacked > 0 && !reminderDismissed && (
+            <div className="notice packing-reminder" data-testid="packing-reminder">
+              <span>
+                {unpacked === 1
+                  ? t('packing.reminderOne')
+                  : t('packing.reminderMany', { count: unpacked })}
+              </span>
+              <button
+                type="button"
+                aria-label={t('packing.dismissLabel')}
+                onClick={() => setReminderDismissed(true)}
+              >
+                {t('packing.dismiss')}
+              </button>
+            </div>
+          )}
           <pre className="parchi-preview" data-testid="parchi-preview">
             {text}
           </pre>
@@ -194,6 +216,7 @@ export function SendParchi({ tab, session, customers }: Props) {
               type="button"
               onClick={() => {
                 setIssuedAt(null)
+                setReminderDismissed(false)
                 closeSearch()
               }}
             >

@@ -135,6 +135,7 @@ export function acceptLine(line: PendingLine, answer: Answer = {}): Acceptance {
       panel: 'none',
       entry: null,
       saving: false,
+      packed: false,
     },
   }
 }

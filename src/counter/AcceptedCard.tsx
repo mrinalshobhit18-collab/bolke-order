@@ -1,6 +1,7 @@
 /** A green card: a line of the order. */
 import { REMOVAL_REASONS } from '../catalogue/types'
 import { formatPrice, formatQuantity, packSizeOf, t } from '../i18n'
+import { withQuantity } from '../order/packing'
 import { isLargeQuantity, lineTotalPaise } from '../order/pricing'
 import type { AcceptedLine } from '../order/types'
 import { QuantityEditor } from './QuantityEditor'
@@ -26,7 +27,7 @@ export function AcceptedCard({ counter, tabId, line }: Props) {
     <>
       <div className="line-amount">
         <strong className="line-quantity">{formatQuantity(candidate, quantity)}</strong>
-        <strong>{formatPrice(lineTotalPaise(candidate, quantity))}</strong>
+        <strong className="line-price">{formatPrice(lineTotalPaise(candidate, quantity))}</strong>
       </div>
       <p className="hint">
         {t('card.rate', {
@@ -35,6 +36,24 @@ export function AcceptedCard({ counter, tabId, line }: Props) {
         })}
       </p>
       {isLargeQuantity(candidate, quantity) && <p className="large">{t('quantity.large')}</p>}
+
+      {/* Hidden during an edit or a removal, so that neither can be overtaken. */}
+      {panel === 'none' && (
+        <button
+          type="button"
+          className="wide pack-toggle"
+          onClick={() =>
+            counter.dispatch({
+              type: 'line_packed',
+              tabId,
+              lineId: line.id,
+              packed: !line.packed,
+            })
+          }
+        >
+          {line.packed ? t('card.undoPacked') : t('card.markPacked')}
+        </button>
+      )}
 
       {panel === 'none' && (
         <div className="actions">
@@ -54,9 +73,7 @@ export function AcceptedCard({ counter, tabId, line }: Props) {
           disabled={saving}
           onChange={(entry) => counter.replace(tabId, { ...line, entry })}
           // The provenance records how the product was matched, so it is kept.
-          onConfirm={(next) =>
-            counter.replace(tabId, { ...line, quantity: next, panel: 'none', entry: null })
-          }
+          onConfirm={(next) => counter.replace(tabId, withQuantity(line, next))}
           onCancel={() => show('none')}
         />
       )}

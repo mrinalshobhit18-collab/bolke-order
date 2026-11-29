@@ -17,6 +17,7 @@ export type CounterAction =
   | { type: 'notice_set'; tabId: string; notice: Notice | null }
   | { type: 'line_replaced'; tabId: string; line: Line }
   | { type: 'line_removed'; tabId: string; lineId: string }
+  | { type: 'line_packed'; tabId: string; lineId: string; packed: boolean }
 
 /** Adds a tab, with the lowest free number, and shows it. */
 function addTab({ tabs, created }: CounterState): CounterState {
@@ -98,6 +99,15 @@ export function counterReducer(state: CounterState, action: CounterAction): Coun
       return updateTab(state, action.tabId, (tab) => ({
         ...tab,
         lines: tab.lines.filter((line) => line.id !== action.lineId),
+      }))
+    case 'line_packed':
+      return updateTab(state, action.tabId, (tab) => ({
+        ...tab,
+        lines: tab.lines.map((line) =>
+          line.id === action.lineId && line.status === 'accepted'
+            ? { ...line, packed: action.packed }
+            : line,
+        ),
       }))
   }
 }

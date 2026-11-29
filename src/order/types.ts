@@ -44,6 +44,8 @@ export interface AcceptedLine extends LineBase {
   panel: 'none' | 'quantity' | 'removal'
   entry: QuantityEntry | null
   saving: boolean
+  /** The owner has bagged it. For the owner only: never priced or sent. */
+  packed: boolean
 }
 
 /** A red card. */

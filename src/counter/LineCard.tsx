@@ -16,11 +16,17 @@ export function LineCard({ counter, tabId, line }: { counter: Counter; tabId: st
   const name =
     line.status === 'accepted' ? productName(line.candidate) : line.resolved.item.phrase
 
+  const packed = line.status === 'accepted' && line.packed
+
   return (
-    <li className={`card ${line.status}`} data-status={line.status} aria-label={name}>
+    <li
+      className={`card ${line.status}${packed ? ' packed' : ''}`}
+      data-status={line.status}
+      aria-label={name}
+    >
       <div className="card-head">
         <h2>{name}</h2>
-        <span className="status">{t(STATUS[line.status])}</span>
+        <span className="status">{t(packed ? 'card.packed' : STATUS[line.status])}</span>
       </div>
       {line.status !== 'accepted' && (
         <p className="hint">{t('card.heard', { text: line.resolved.item.spokenText })}</p>

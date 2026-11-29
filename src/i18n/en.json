@@ -43,6 +43,17 @@
   "card.rechecking": "Checking this item again…",
   "card.recheckFailed": "Could not check this item again.",
   "card.retry": "Retry",
+  "card.packed": "✓ Packed",
+  "card.markPacked": "Mark packed",
+  "card.undoPacked": "Undo packed",
+
+  "packing.none": "Nothing packed yet",
+  "packing.some": "{packed} of {total} packed",
+  "packing.all": "All added items packed ✓",
+  "packing.reminderOne": "1 item not yet packed",
+  "packing.reminderMany": "{count} items not yet packed",
+  "packing.dismiss": "Dismiss",
+  "packing.dismissLabel": "Dismiss reminder",
 
   "choice.which": "Which one?",
   "choice.isIt": "Is it {name}?",
