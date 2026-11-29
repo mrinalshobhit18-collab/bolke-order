@@ -1,5 +1,6 @@
+import { Dexie } from 'dexie'
 import { describe, expect, it } from 'vitest'
-import { CatalogueDB, SCHEMA_V1 } from '../../src/catalogue/db'
+import { CatalogueDB, SCHEMA_V1, SCHEMA_V2 } from '../../src/catalogue/db'
 import { createRepository } from '../../src/catalogue/repository'
 import {
   V1_STORES,
@@ -10,10 +11,10 @@ import {
 import { TOTAL_2L, freshName, setup } from './helpers'
 
 /** Not a real release. It stands in for a future schema change. */
-class TestSchemaV3 extends CatalogueDB {
+class TestSchemaV4 extends CatalogueDB {
   constructor(name: string) {
     super(name)
-    this.version(3).stores({ ownerProducts: 'id, createdAt' })
+    this.version(4).stores({ ownerProducts: 'id, createdAt' })
   }
 }
 
@@ -33,16 +34,17 @@ describe('upgrade from version 1', () => {
     expect(SCHEMA_V1).toEqual(V1_STORES)
   })
 
-  it('preserves every record and only adds an empty rejection store', async () => {
+  it('preserves every record and only adds empty stores', async () => {
     const name = freshName()
     const before = await createVersion1Database(name)
 
     const upgraded = new CatalogueDB(name)
     await upgraded.open()
 
-    expect(upgraded.verno).toBe(2)
+    expect(upgraded.verno).toBe(3)
     expect(await readStores(upgraded)).toEqual(before)
     expect(await upgraded.rejections.count()).toBe(0)
+    expect(await upgraded.customers.count()).toBe(0)
     upgraded.close()
   })
 
@@ -64,6 +66,30 @@ describe('upgrade from version 1', () => {
   })
 })
 
+describe('upgrade from version 2', () => {
+  it('leaves the released version 2 definition unchanged', () => {
+    expect(SCHEMA_V2).toEqual({ rejections: 'key, phrase' })
+  })
+
+  it('keeps rejections and adds an empty customer store', async () => {
+    const name = freshName()
+    const older = new Dexie(name)
+    older.version(1).stores(V1_STORES)
+    older.version(2).stores({ rejections: 'key, phrase' })
+    const record = { key: 'k', phrase: 'safola', ...TOTAL_2L, rejectedAt: 1, active: true }
+    await older.table('rejections').add(record)
+    await older.table('meta').add({ key: 'seedVersion', value: 2 })
+    older.close()
+
+    const upgraded = new CatalogueDB(name)
+
+    expect(await upgraded.rejections.toArray()).toEqual([record])
+    expect(await upgraded.meta.toArray()).toEqual([{ key: 'seedVersion', value: 2 }])
+    expect(await upgraded.customers.count()).toBe(0)
+    upgraded.close()
+  })
+})
+
 describe('later and older schemas', () => {
   it('keeps owner data and rejections through a future upgrade', async () => {
     const { db, repository } = await setup()
@@ -76,6 +102,7 @@ describe('later and older schemas', () => {
       offered: [TOTAL_2L],
     })
     await repository.recordRemoval(rejection)
+    await db.customers.add({ phone: '919000000001', name: 'Verma', pehchaan: null, lastUsed: 1 })
     const read = async (database: CatalogueDB) => [
       await database.seedProducts.toArray(),
       await database.ownerProducts.toArray(),
@@ -83,14 +110,15 @@ describe('later and older schemas', () => {
       await database.preferences.toArray(),
       await database.rejections.toArray(),
       await database.meta.toArray(),
+      await database.customers.toArray(),
     ]
     const before = await read(db)
     db.close()
 
-    const upgraded = new TestSchemaV3(db.name)
+    const upgraded = new TestSchemaV4(db.name)
     await upgraded.open()
 
-    expect(upgraded.verno).toBe(3)
+    expect(upgraded.verno).toBe(4)
     expect(before.every((rows) => rows.length > 0)).toBe(true)
     expect(await read(upgraded)).toEqual(before)
     upgraded.close()

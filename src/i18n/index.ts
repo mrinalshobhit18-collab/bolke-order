@@ -30,6 +30,19 @@ const DATE_TIME = new Intl.DateTimeFormat('en-IN', {
 
 export const formatDateTime = (date: Date): string => DATE_TIME.format(date)
 
+const DATE = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+})
+
+export const formatDate = (date: Date): string => DATE.format(date)
+
+const CHOICES = new Intl.ListFormat('en-IN', { type: 'disjunction' })
+
+/** "A or B", or "A, B or C". */
+export const formatChoices = (choices: readonly string[]): string => CHOICES.format(choices)
+
 export const unitName = (unit: Unit): string => t(`unit.${unit}`)
 
 export const formatSize = ({ value, unit }: Size): string =>

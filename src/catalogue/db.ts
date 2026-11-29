@@ -1,4 +1,5 @@
 import { Dexie, type Table } from 'dexie'
+import type { Customer } from '../customers/types'
 import type { OwnerOverride, OwnerProduct, Preference, Rejection, SeedProduct } from './types'
 
 export interface MetaRecord {
@@ -25,6 +26,11 @@ export const SCHEMA_V2 = {
   rejections: 'key, phrase',
 }
 
+/** Adds saved customers. The phone number is the unique ID. */
+export const SCHEMA_V3 = {
+  customers: 'phone',
+}
+
 export class CatalogueDB extends Dexie {
   declare seedProducts: Table<SeedProduct, string>
   declare ownerProducts: Table<OwnerProduct, string>
@@ -32,10 +38,12 @@ export class CatalogueDB extends Dexie {
   declare preferences: Table<Preference, string>
   declare meta: Table<MetaRecord, string>
   declare rejections: Table<Rejection, string>
+  declare customers: Table<Customer, string>
 
   constructor(name: string = DB_NAME) {
     super(name)
     this.version(1).stores(SCHEMA_V1)
     this.version(2).stores(SCHEMA_V2)
+    this.version(3).stores(SCHEMA_V3)
   }
 }

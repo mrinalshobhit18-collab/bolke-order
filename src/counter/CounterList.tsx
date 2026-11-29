@@ -38,7 +38,14 @@ export function CounterList({ services }: { services: Services }) {
           ))}
         </ul>
       )}
-      {tab.lines.length > 0 && <SendParchi key={tab.id} tab={tab} session={voice.session} />}
+      {tab.lines.length > 0 && (
+        <SendParchi
+          key={tab.id}
+          tab={tab}
+          session={voice.session}
+          customers={services.customers}
+        />
+      )}
     </main>
   )
 }

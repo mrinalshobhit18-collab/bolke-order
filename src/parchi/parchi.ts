@@ -14,6 +14,8 @@ export interface ParchiItem {
 
 export interface Parchi {
   issuedAt: Date
+  /** The saved customer it is for. The pehchaan never goes on a parchi. */
+  customerName: string | null
   items: ParchiItem[]
   totalPaise: number
   /** For the owner only. It is never part of the customer's message. */
@@ -22,13 +24,20 @@ export interface Parchi {
 
 const isAccepted = (line: Line): line is AcceptedLine => line.status === 'accepted'
 
-export function buildParchi(lines: readonly Line[], issuedAt: Date): Parchi {
+/** A line break in a name would look like another line of the parchi. */
+const oneLine = (name: string) => name.replace(/\s+/g, ' ').trim()
+
+export function buildParchi(
+  lines: readonly Line[],
+  issuedAt: Date,
+  customerName: string | null = null,
+): Parchi {
   return {
     issuedAt,
+    customerName: customerName === null ? null : oneLine(customerName),
     items: lines.filter(isAccepted).map(({ id, candidate, quantity }) => ({
       id,
-      // A line break in a name would look like another line of the parchi.
-      name: productName(candidate).replace(/\s+/g, ' ').trim(),
+      name: oneLine(productName(candidate)),
       quantity: formatQuantity(candidate, quantity),
       amountPaise: lineTotalPaise(candidate, quantity),
     })),
@@ -38,10 +47,11 @@ export function buildParchi(lines: readonly Line[], issuedAt: Date): Parchi {
 }
 
 /** Plain text. Two lines an item, because WhatsApp cannot line up columns. */
-export function parchiText({ issuedAt, items, totalPaise }: Parchi): string {
+export function parchiText({ issuedAt, customerName, items, totalPaise }: Parchi): string {
   return [
     SHOP_NAME,
     formatDateTime(issuedAt),
+    ...(customerName === null ? [] : [t('parchi.for', { name: customerName })]),
     '',
     ...items.flatMap((item, index) => [
       t('parchi.itemName', { number: index + 1, name: item.name }),

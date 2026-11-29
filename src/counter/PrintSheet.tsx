@@ -12,6 +12,9 @@ export function PrintSheet({ parchi }: { parchi: Parchi }) {
     <div className="print-sheet">
       <h1>{SHOP_NAME}</h1>
       <p className="print-date">{formatDateTime(parchi.issuedAt)}</p>
+      {parchi.customerName !== null && (
+        <p className="print-customer">{t('parchi.for', { name: parchi.customerName })}</p>
+      )}
       <ol>
         {parchi.items.map((item, index) => (
           <li key={item.id}>

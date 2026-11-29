@@ -40,6 +40,14 @@ Full spec: @SPEC.md
 - In M8: revisit persisting open parchis across page reloads. M3 does not keep
   them.
 
+- M6 matches saved customers by typed search only. A spoken name or pehchaan is
+  deferred: it needs routing around the parser while a customer question is
+  pending, handling of extra words such as "wale", and matching across scripts
+  (searchCustomers matches only the script that was saved). It can reuse
+  searchCustomers, and must never pick a customer by itself.
+
+- M6 has no edit or delete for saved customers.
+
 - M4 speech-to-text is batch (record, then upload), a temporary exception to the
   streaming rule under Latency. Streaming STT is a later latency optimization: add
   it behind the same interface in src/speech/speech.ts. It also needs a WebSocket

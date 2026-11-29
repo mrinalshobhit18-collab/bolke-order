@@ -7,6 +7,8 @@ import userEvent from '@testing-library/user-event'
 import { StrictMode } from 'react'
 import { vi } from 'vitest'
 import App from '../../src/App'
+import { createCustomerRepository } from '../../src/customers/repository'
+import type { CustomerRepository } from '../../src/customers/repository'
 import type { ParsedItem, ParseRequest, ParseResult } from '../../src/parser/contract'
 import { setup } from '../catalogue/helpers'
 import { order } from '../order/fixtures'
@@ -19,10 +21,15 @@ export const ok = (items: ParsedItem[]): ParseResult => ({ ok: true, order: orde
 /** `replies` is keyed by the typed text. A list gives one reply for each call. */
 export async function start(
   replies: Record<string, Reply | { each: Reply[] }>,
-  prepare?: (repository: Awaited<ReturnType<typeof setup>>['repository']) => Promise<unknown>,
+  prepare?: (
+    repository: Awaited<ReturnType<typeof setup>>['repository'],
+    customers: CustomerRepository,
+  ) => Promise<unknown>,
 ) {
   const { db, repository } = await setup()
-  await prepare?.(repository)
+  let time = Date.UTC(2026, 10, 28)
+  const customers = createCustomerRepository(db, { now: () => ++time })
+  await prepare?.(repository, customers)
   const used = new Map<string, number>()
   const parseOrder = vi.fn(async ({ text }: ParseRequest): Promise<ParseResult> => {
     let reply = replies[text]
@@ -45,7 +52,7 @@ export async function start(
   // StrictMode, as in main.tsx: it must not cause a second write.
   render(
     <StrictMode>
-      <App services={{ parseOrder, repository, speech: voice.speech }} />
+      <App services={{ parseOrder, repository, customers, speech: voice.speech }} />
     </StrictMode>,
   )
 
@@ -59,6 +66,7 @@ export async function start(
   return {
     db,
     repository,
+    customers,
     parseOrder,
     recordSelection,
     recordRemoval,

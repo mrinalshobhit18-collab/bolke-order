@@ -2,6 +2,7 @@
 import { CatalogueDB } from '../catalogue/db'
 import { createRepository } from '../catalogue/repository'
 import { syncSeedCatalogue } from '../catalogue/seeding'
+import { createCustomerRepository } from '../customers/repository'
 import { parseOrder } from '../parser/parser'
 import { createSpeech } from '../speech/speech'
 import type { Services } from './services'
@@ -15,6 +16,7 @@ async function open(): Promise<Services> {
     parseOrder: (input) => parseOrder(input),
     speech: createSpeech(),
     repository: createRepository(db),
+    customers: createCustomerRepository(db),
   }
 }
 

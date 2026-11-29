@@ -313,6 +313,69 @@ button.wide {
   font-size: 1.5rem;
 }
 
+.customer-search,
+.customer-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* A column would otherwise stretch an input's height. */
+.customer-search input,
+.customer-fields input,
+.phone input {
+  flex: none;
+}
+
+.customer-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.customer-fields p {
+  margin: 0;
+}
+
+.customer-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+/* As large as a choice on a yellow card, so the wrong row is hard to hit. */
+.customer-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  text-align: left;
+}
+
+.customer-result strong,
+.send-to {
+  overflow-wrap: anywhere;
+}
+
+.customer-result small {
+  width: 100%;
+  color: var(--muted);
+}
+
+.customer-question {
+  margin: 0;
+  font-weight: 600;
+  color: var(--yellow);
+}
+
+.send-to {
+  margin: 12px 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
 /* A link that looks and taps like the primary button. */
 .open-whatsapp {
   display: inline-flex;
@@ -390,6 +453,7 @@ button.wide {
   }
 
   .print-sheet .print-date,
+  .print-sheet .print-customer,
   .print-sheet .print-footer {
     text-align: center;
   }

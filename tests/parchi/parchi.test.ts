@@ -156,7 +156,28 @@ describe('what goes on the parchi', () => {
       items: [],
       totalPaise: 0,
       excluded: 0,
+      customerName: null,
     })
+  })
+})
+
+describe('the customer name', () => {
+  it('is one line above the items', async () => {
+    const text = parchiText(buildParchi(await linesFor(ITEMS.sugar1kg), ISSUED, 'Sharma ji'))
+
+    expect(text.split('\n').slice(0, 5)).toEqual([
+      SHOP_NAME,
+      formatDateTime(ISSUED),
+      'For: Sharma ji',
+      '',
+      '1. Sugar',
+    ])
+  })
+
+  it('stays on one line, and is not read as a template', () => {
+    const parchi = buildParchi([], ISSUED, '  Anita\n Verma {name} $& ')
+
+    expect(parchiText(parchi)).toContain('\nFor: Anita Verma {name} $&\n')
   })
 })
 
