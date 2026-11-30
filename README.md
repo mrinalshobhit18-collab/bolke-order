@@ -8,6 +8,74 @@ A voice-first order notebook for kirana shop counters. The idea is in
 > saved customers and 11 screen languages. Spoken edits and replies are not built,
 > and open parchis are lost on reload.
 
+## For evaluators: run with Docker
+
+You need Git and Docker with Compose (Docker Desktop includes both parts of
+Docker), with Docker running. Node is not needed.
+
+**1. Get the code**
+
+```sh
+git clone https://github.com/mrinalshobhit18-collab/bolke-order.git
+cd bolke-order
+```
+
+**2. Create the key file.** Compose needs `.env` to exist, even with no keys.
+
+```sh
+cp .env.example .env            # macOS, Linux, Git Bash
+Copy-Item .env.example .env     # Windows PowerShell
+```
+
+Then fill in your own keys in `.env`. No keys are included in this repository or
+in the image.
+
+| To try | Keys needed |
+|---|---|
+| Landing page, app screen, language pickers, parchi tabs | None |
+| Typed orders | `GROQ_API_KEY` |
+| Spoken orders | `GROQ_API_KEY` and `SARVAM_API_KEY` |
+
+**3. Build and start**
+
+```sh
+docker compose up --build
+```
+
+The first build downloads Node and the packages, so it needs the internet. When
+the log shows `Listening on`, open:
+
+| Address | What it is |
+|---|---|
+| <http://localhost:8080> | Landing page |
+| <http://localhost:8080/app> | The ordering app |
+| <http://localhost:8080/api/health> | Server check: `{"status":"ok"}` |
+
+**4. Try an order** (needs the Groq key). In the app, type this and press
+**Add items**:
+
+> Ek kilo cheeni, do packet Maggi aur do litre Saffola oil.
+
+Sugar and Maggi should be added, and Saffola should wait with a question,
+because two oils match. Choose one, and enter the number of packs if asked. Then
+press **Send parchi** to see the WhatsApp and print options. The model's reading
+can vary, and the prices are samples.
+
+For the mic, use `localhost` (browsers block the mic on plain `http://` network
+addresses). Tap it, speak, and tap again.
+
+**5. Stop:** press Ctrl+C, then run `docker compose down`.
+
+| If you see | Cause |
+|---|---|
+| `.env` not found | Step 2 was skipped |
+| "The server is not set up yet." | `GROQ_API_KEY` is empty |
+| "Speech is not set up on the server." | `SARVAM_API_KEY` is empty |
+| "...not set up correctly..." | The provider rejected the key or the model setting |
+| Port 8080 is already in use | In `docker-compose.yml`, change `127.0.0.1:8080:8080` to `127.0.0.1:8081:8080`, and open port 8081 |
+
+After changing `.env`, run `docker compose up` again.
+
 ## Pages
 
 | Path | What it is |
