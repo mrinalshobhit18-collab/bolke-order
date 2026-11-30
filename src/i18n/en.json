@@ -3,6 +3,10 @@
   "app.loading": "Opening your item list…",
   "app.openError": "Could not open your item list. Reload to try again.",
 
+  "language.self": "English",
+  "language.ui": "Screen language",
+  "language.shop": "Speech language",
+
   "tabs.label": "Open parchis",
   "tabs.name": "Parchi {number}",
   "tabs.new": "New parchi",

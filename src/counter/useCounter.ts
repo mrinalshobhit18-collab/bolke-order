@@ -5,7 +5,6 @@
 import { useLayoutEffect, useReducer, useRef } from 'react'
 import { normalizeText } from '../catalogue/normalize'
 import type { Candidate, RemovalReason } from '../catalogue/types'
-import { SHOP_LANG } from '../config'
 import type { ParsedOrder } from '../parser/contract'
 import { resolveItems } from '../parser/resolve'
 import type { ResolveResult } from '../parser/resolve'
@@ -13,6 +12,7 @@ import { acceptLine, addedByFor, createLine, selectionFor, waitingLine } from '.
 import type { Answer } from '../order/lines'
 import { counterReducer, initialState } from '../order/reducer'
 import type { AcceptedLine, Line, Notice, PendingLine, Tab } from '../order/types'
+import { shopLang } from '../settings/language'
 import type { Services } from './services'
 
 function ignoredNotice(order: ParsedOrder): Notice {
@@ -61,7 +61,7 @@ export function useCounter({ parseOrder, repository }: Services) {
     const fail = (notice: Notice) => dispatch({ type: 'parse_failed', tabId, notice })
 
     const started = performance.now()
-    const parsed = await parseOrder({ text, lang: SHOP_LANG })
+    const parsed = await parseOrder({ text, lang: shopLang() })
     const parsedAt = performance.now()
     if (!parsed.ok) return fail({ code: 'parse_error', error: parsed.error })
 

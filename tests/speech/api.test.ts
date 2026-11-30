@@ -89,9 +89,16 @@ describe('the request to the provider', () => {
   })
 
   it.each([
-    ['or', 'od-IN'],
+    ['hi', 'hi-IN'],
     ['bn', 'bn-IN'],
+    ['mr', 'mr-IN'],
+    ['te', 'te-IN'],
     ['ta', 'ta-IN'],
+    ['gu', 'gu-IN'],
+    ['kn', 'kn-IN'],
+    ['ml', 'ml-IN'],
+    ['or', 'od-IN'],
+    ['pa', 'pa-IN'],
     ['en', 'en-IN'],
   ])('sends %s as %s', async (lang, code) => {
     const { calls } = await call(transcript('x'), { lang })

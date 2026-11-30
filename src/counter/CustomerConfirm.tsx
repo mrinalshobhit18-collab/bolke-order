@@ -6,6 +6,7 @@ import { useState } from 'react'
 import type { CustomerRepository } from '../customers/repository'
 import type { Customer } from '../customers/types'
 import { t } from '../i18n'
+import type { MessageKey } from '../i18n'
 import { pehchaanUpdates, saveFailure } from './customerForms'
 import { MissingPehchaans } from './PehchaanField'
 
@@ -19,7 +20,7 @@ interface Props {
 
 export function CustomerConfirm({ customer, unlabelled, customers, reload }: Props) {
   const [values, setValues] = useState<Record<string, string>>({})
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<MessageKey | null>(null)
   const [saving, setSaving] = useState(false)
   const { name, pehchaan } = customer
 
@@ -54,7 +55,7 @@ export function CustomerConfirm({ customer, unlabelled, customers, reload }: Pro
         >
           <p className="customer-question">{t('customer.unlabelled', { name })}</p>
           <MissingPehchaans customers={unlabelled} values={values} onChange={setValues} />
-          {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{t(error)}</p>}
           <button type="submit" className="primary" disabled={saving}>
             {t('customer.savePehchaan')}
           </button>

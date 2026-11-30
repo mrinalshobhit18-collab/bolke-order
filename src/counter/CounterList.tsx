@@ -1,6 +1,7 @@
 import { formatPrice, t } from '../i18n'
 import { packingProgress } from '../order/packing'
 import { excludedCount, totalPaise } from '../order/pricing'
+import { LanguageSettings } from './LanguageSettings'
 import { LineCard } from './LineCard'
 import { MicButton } from './MicButton'
 import { OrderInput } from './OrderInput'
@@ -21,6 +22,9 @@ export function CounterList({ services }: { services: Services }) {
 
   return (
     <main className="counter">
+      <LanguageSettings
+        speechLocked={voice.session !== null || tabs.some((item) => item.parsing)}
+      />
       <header>
         <TabBar counter={counter} active={tab} />
         <div className="total">

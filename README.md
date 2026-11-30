@@ -4,9 +4,29 @@ A voice-first order notebook for kirana shop counters. The idea is in
 [docs/IDEA.md](docs/IDEA.md) and the full specification in [SPEC.md](SPEC.md).
 
 > **Current state:** the Counter List screen works with spoken or typed orders:
-> cards, owner confirmation, a running total and up to four parchis. Spoken edits
-> and replies, WhatsApp and print are not built, and open parchis are lost on
-> reload.
+> cards, owner confirmation, a running total, up to four parchis, WhatsApp, print,
+> saved customers and 11 screen languages. Spoken edits and replies are not built,
+> and open parchis are lost on reload.
+
+## Languages
+
+There are two separate settings, each with its own picker at the top of the
+screen. Both are kept on the device.
+
+| Setting | Default | What it changes |
+|---|---|---|
+| Screen language | English | Screen text, product names, dates and the parchi. Display only |
+| Speech language | Hindi | The language sent to speech-to-text and the parser, and the language learned aliases are saved under |
+
+An owner can therefore read English while speaking Hindi. This differs on purpose
+from [SPEC.md](SPEC.md), where screen text follows the shop language. The screen
+language never reaches speech or parsing, and a test enforces this
+(`tests/settings/guard.test.ts`). The speech picker is locked while the mic is in
+use or an order is being read.
+
+**The translations have not been reviewed by native speakers.** This is future
+work: see [docs/TRANSLATIONS.md](docs/TRANSLATIONS.md). Speech and parsing
+accuracy have not been measured language by language.
 
 ## Set up the key file
 

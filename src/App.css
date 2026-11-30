@@ -57,6 +57,29 @@ select {
   padding: 0 8px;
 }
 
+/* Above the header, so that it scrolls away. They stack when too narrow. */
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.languages label {
+  display: flex;
+  flex: 1 1 140px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.languages select {
+  width: 100%;
+  font-size: 1rem;
+}
+
 header {
   position: sticky;
   top: 0;
@@ -162,6 +185,22 @@ button.mic.recording {
 .actions {
   flex-wrap: wrap;
   margin-top: 8px;
+}
+
+/*
+ * A long button label must not squeeze the text box: the button moves below it
+ * and takes the whole width.
+ */
+.order-input .order-row {
+  flex-wrap: wrap;
+}
+
+.order-input input {
+  flex: 999 1 11rem;
+}
+
+.order-input .order-row button {
+  flex: 1 0 auto;
 }
 
 .notice {

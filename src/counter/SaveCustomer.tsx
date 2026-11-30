@@ -7,6 +7,7 @@ import { sameName } from '../customers/match'
 import type { CustomerRepository } from '../customers/repository'
 import type { Customer } from '../customers/types'
 import { t } from '../i18n'
+import type { MessageKey } from '../i18n'
 import { pehchaanUpdates, saveFailure } from './customerForms'
 import { MissingPehchaans, PehchaanField } from './PehchaanField'
 
@@ -23,7 +24,7 @@ export function SaveCustomer({ phone, saved, customers, reload }: Props) {
   const [name, setName] = useState('')
   const [pehchaan, setPehchaan] = useState('')
   const [theirs, setTheirs] = useState<Record<string, string>>({})
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<MessageKey | null>(null)
   const [saving, setSaving] = useState(false)
 
   const clashing = sameName(saved, name)
@@ -78,7 +79,7 @@ export function SaveCustomer({ phone, saved, customers, reload }: Props) {
         onChange={setPehchaan}
       />
       <MissingPehchaans customers={missing} values={theirs} onChange={setTheirs} />
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{t(error)}</p>}
       <div className="actions">
         <button type="submit" className="primary" disabled={saving}>
           {t('customer.save')}

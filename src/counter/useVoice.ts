@@ -3,7 +3,7 @@
  * recording started, and from there through the same `submit` as typed text.
  */
 import { useEffect, useRef, useState } from 'react'
-import { SHOP_LANG } from '../config'
+import { shopLang } from '../settings/language'
 import type { Recording, SpeechToText, TranscribeResult } from '../speech/speech'
 import type { Counter } from './useCounter'
 
@@ -98,7 +98,7 @@ export function useVoice(counter: Counter, speech: SpeechToText) {
     speech.warmUp()
 
     const started = await speech.start({
-      lang: SHOP_LANG,
+      lang: shopLang(),
       onLimit: () => void finish(mine, true),
     })
     if (active.current !== mine) {
