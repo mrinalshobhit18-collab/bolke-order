@@ -59,7 +59,7 @@ describe('the sample order', () => {
       order([
         parsed('Ek kilo cheeni', 'cheeni', { measure: { value: 1, unit: 'kg' } }),
         parsed('do packet Maggi', 'Maggi', { count: 2, countUnit: 'packet' }),
-        parsed('do litre Saffola oil', 'Saffola', {
+        parsed('do litre Saffola', 'Saffola', {
           measure: { value: 2, unit: 'l' },
           confidence: 0.6,
         }),
@@ -73,6 +73,8 @@ describe('the sample order', () => {
     expect(offeredCandidates(result.items[2]!.lookup).map((item) => item.productId).sort()).toEqual(
       ['safola-gold', 'safola-total'],
     )
+    // Choosing the product is enough: no number of packs is asked for.
+    expect(result.items[2]!.confirmReasons).not.toContain('unclear_quantity')
     // 45 and 28. The third line joins only when the owner answers.
     expect(totalPaise(lines)).toBe(7300)
   })

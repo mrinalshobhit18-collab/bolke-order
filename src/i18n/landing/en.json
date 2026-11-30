@@ -83,7 +83,7 @@
     "loading": "The live app loads when you reach this section.",
     "open": "Open full screen",
     "tryTitle": "Try this sentence in the order box",
-    "sentence": "Ek kilo cheeni, do packet Maggi aur do litre Saffola oil.",
+    "sentence": "Ek kilo cheeni, do packet Maggi aur do litre Saffola.",
     "copy": "Copy sentence",
     "copied": "Copied",
     "note": "This is the same app and the same browser storage as the full screen version. Parsing needs a server with a model key, and the mic also needs a speech key, HTTPS or localhost. Live results can differ from the screenshots on this page.",
@@ -129,9 +129,9 @@
     "checkRows": [
       { "item": "Sugar", "verdict": "Clear: add", "ok": true },
       { "item": "Maggi × 2", "verdict": "Clear: add", "ok": true },
-      { "item": "Saffola", "verdict": "Ask: which one, then how many packs", "ok": false }
+      { "item": "Saffola", "verdict": "Ask: which one?", "ok": false }
     ],
-    "result": "After the owner picks Safola Gold and confirms 1 pack",
+    "result": "After the owner picks Safola Gold",
     "parchi": {
       "shop": "Mukesh Kirana",
       "total": "Total",

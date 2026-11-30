@@ -54,12 +54,13 @@ the log shows `Listening on`, open:
 **4. Try an order** (needs the Groq key). In the app, type this and press
 **Add items**:
 
-> Ek kilo cheeni, do packet Maggi aur do litre Saffola oil.
+> Ek kilo cheeni, do packet Maggi aur do litre Saffola.
 
 Sugar and Maggi should be added, and Saffola should wait with a question,
-because two oils match. Choose one, and enter the number of packs if asked. Then
+because two Saffola oils match. Choose one, and answer any quantity question. Then
 press **Send parchi** to see the WhatsApp and print options. The model's reading
-can vary, and the prices are samples.
+can vary, and the prices are samples. Say "Saffola", not "Saffola oil":
+with "oil", the line can come back as not in the list.
 
 For the mic, use `localhost` (browsers block the mic on plain `http://` network
 addresses). Tap it, speak, and tap again.
@@ -71,6 +72,7 @@ addresses). Tap it, speak, and tap again.
 | `.env` not found | Step 2 was skipped |
 | "The server is not set up yet." | `GROQ_API_KEY` is empty |
 | "Speech is not set up on the server." | `SARVAM_API_KEY` is empty |
+| "Too many requests. Wait ... seconds." | The provider's rate limit. Wait, then press **Retry** |
 | "...not set up correctly..." | The provider rejected the key or the model setting |
 | Port 8080 is already in use | In `docker-compose.yml`, change `127.0.0.1:8080:8080` to `127.0.0.1:8081:8080`, and open port 8081 |
 
