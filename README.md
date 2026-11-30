@@ -8,6 +8,23 @@ A voice-first order notebook for kirana shop counters. The idea is in
 > saved customers and 11 screen languages. Spoken edits and replies are not built,
 > and open parchis are lost on reload.
 
+## Pages
+
+| Path | What it is |
+|---|---|
+| `/` | The landing page, in English. Its text is in `src/i18n/landing/en.json` |
+| `/app` | The ordering app |
+
+Each page is a separate chunk, and moving between them is a full page load, so
+the styles of one never reach the other. A static host must serve `index.html`
+for `/app`: [vercel.json](vercel.json) does this on Vercel, and the Hono server
+and Vite already do.
+
+The images in `public/landing/` are captures of the real app with a sample
+order. The model's reply was scripted. Capture them again after a visible change
+to the app. The product section of the landing page also runs `/app` in a frame,
+which shares its browser storage.
+
 ## Languages
 
 There are two separate settings, each with its own picker at the top of the
@@ -64,7 +81,7 @@ the file is missing.
 docker compose up
 ```
 
-Open <http://localhost:8080>. The first run builds the image.
+Open <http://localhost:8080/app> (the landing page is at `/`). The first run builds the image.
 
 | Task | Command |
 |---|---|
@@ -119,7 +136,7 @@ npm ci
 npm run dev
 ```
 
-Open <http://localhost:5173>. This starts two processes:
+Open <http://localhost:5173/app>. This starts two processes:
 
 - Vite on port 5173, with hot module replacement.
 - The Hono API on `127.0.0.1:8787`, restarted when server code changes. Vite
@@ -143,6 +160,6 @@ start, and parsing returns `missing_key` unless a key is set in your shell.
 
 | Path | Contents |
 |---|---|
-| `src/` | Web app, parser and catalogue |
+| `src/` | Web app, parser and catalogue. The landing page is in `src/landing/` |
 | `api/` | Web-standard server handlers. The only code that reads keys |
 | `server/` | Hono server that mounts `api/` and serves the built app |

@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "title": "Bolke Order — Your Voice. Your Language. Your Kirana.",
+    "description": "A voice-first ordering assistant for Indian kirana stores. Speak or type a customer's list and turn it into a parchi."
+  },
+  "common": {
+    "brand": "Bolke Order",
+    "tryNow": "Try Bolke Order",
+    "howCta": "Discover How It Works",
+    "skip": "Skip to content",
+    "shopkeeperAlt": "Illustration of a smiling kirana shopkeeper in a cream kurta, dark waistcoat and green gamchha",
+    "status": {
+      "working": "Working",
+      "limited": "Working, with limits",
+      "planned": "Planned"
+    }
+  },
+  "nav": {
+    "label": "Page sections",
+    "menu": "Menu",
+    "close": "Close",
+    "links": [
+      { "id": "problem", "label": "Problem" },
+      { "id": "product", "label": "Product" },
+      { "id": "how", "label": "How it works" },
+      { "id": "architecture", "label": "Architecture" },
+      { "id": "privacy", "label": "Privacy" },
+      { "id": "roadmap", "label": "Roadmap" }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Build for Bharat · Scaler × Wispr Flow",
+    "titleA": "Your Voice.",
+    "titleB": "Your Language.",
+    "titleC": "Your Kirana.",
+    "lede": "An AI-powered voice-first ordering assistant that transforms everyday conversations into accurate digital bills.",
+    "fine": "The output is a shop parchi, not a GST bill. Speech and parsing accuracy have not yet been measured language by language.",
+    "facts": ["11 speech language settings", "11 screen languages", "The owner confirms unclear items"],
+    "bubbles": ["“Ek kilo cheeni…”", "“do packet Maggi…”", "Which Saffola?"],
+    "totalChip": "Parchi total",
+    "listening": "Speak the order",
+    "screenAlt": "The real Bolke Order screen showing a sample parchi with sugar, Maggi and Safola Gold, total ₹443",
+    "screenCaption": "Real app screen · sample order and sample prices"
+  },
+  "problem": {
+    "eyebrow": "01 · The problem",
+    "title": "India's Kirana Stores Run on Conversations. Their Billing Still Runs on Paper.",
+    "lede": "A customer calls out the list. The owner scribbles it, walks to the shelves, and adds it up by hand, often while serving someone else.",
+    "pains": [
+      { "title": "Orders written by hand", "body": "Every spoken item has to be copied onto a slip while the customer is still talking." },
+      { "title": "Items get missed", "body": "A crowded counter interrupts the list halfway through." },
+      { "title": "Quantities misread", "body": "A rushed 1 and a rushed 7 look alike an hour later." },
+      { "title": "Manual arithmetic", "body": "Totals are added in the head or on a margin, and can be disputed." },
+      { "title": "Slips are hard to track", "body": "Loose paper gets lost, torn or mixed up between customers." },
+      { "title": "POS screens mean typing", "body": "Search-and-tap billing asks for free hands and spare time the counter rarely has." }
+    ],
+    "compareLabel": "Drag to compare the paper slip with the digital parchi",
+    "before": "Before",
+    "after": "After",
+    "slipTitle": "udhaar / list",
+    "slipLines": ["cheeni 1 k — 45", "magi ×2 ?? 28", "safola 2L … 370 / 410?", "namak —", "total 4̶3̶3̶  443?"],
+    "slips": ["list", "?? 2 or 7", "total?"]
+  },
+  "solution": {
+    "eyebrow": "02 · Our solution",
+    "title": "From Spoken Words to a Ready-to-Share Parchi.",
+    "lede": "Three stages. The owner keeps the final say at every step where the app is unsure.",
+    "stagesLabel": "Workflow stages",
+    "stages": [
+      { "key": "SPEAK", "title": "Say the list as the customer says it", "body": "Tap the mic, speak in Hindi, Hinglish or another supported language, and tap again. Typing works too. The recording is transcribed after you stop; words do not appear live yet.", "image": "app-typed", "alt": "Real app screen with the sample sentence in the order box", "caption": "The sample sentence, shown as typed input" },
+      { "key": "UNDERSTAND", "title": "Match products and check quantities", "body": "A language model splits the sentence into items. The app matches them against its catalogue on the device. Two Saffola oils fit, so it asks instead of guessing.", "image": "app-question", "alt": "Real app screen with a yellow card asking whether Safola Gold or Safola Total was meant", "caption": "Two products fit, so the owner is asked" },
+      { "key": "GENERATE", "title": "An itemised parchi, ready to go", "body": "Confirmed lines become a parchi with quantities, prices and a total. Print it, or open WhatsApp with the message filled in. The owner taps Send.", "image": "app-parchi", "alt": "Real app screen showing the parchi preview with three items and a total of ₹443", "caption": "The parchi preview before sending" }
+    ]
+  },
+  "showcase": {
+    "eyebrow": "03 · Product",
+    "title": "Meet Your New Digital Ordering Assistant.",
+    "lede": "This is not a mock-up. The frame below runs the real Counter List app. Use it here, or open it full screen.",
+    "viewLabel": "Preview size",
+    "phone": "Phone",
+    "desktop": "Desktop",
+    "frameTitle": "Bolke Order Counter List, running live",
+    "loading": "The live app loads when you reach this section.",
+    "open": "Open full screen",
+    "tryTitle": "Try this sentence in the order box",
+    "sentence": "Ek kilo cheeni, do packet Maggi aur do litre Saffola oil.",
+    "copy": "Copy sentence",
+    "copied": "Copied",
+    "note": "This is the same app and the same browser storage as the full screen version. Parsing needs a server with a model key, and the mic also needs a speech key, HTTPS or localhost. Live results can differ from the screenshots on this page.",
+    "featuresTitle": "What you can see in the frame",
+    "features": [
+      { "title": "Screen language", "body": "What the owner reads, including the parchi." },
+      { "title": "Speech language", "body": "What the owner speaks. Set separately." },
+      { "title": "Parchi tabs", "body": "Up to four customers at once." },
+      { "title": "Voice input", "body": "Tap to start, tap to stop." },
+      { "title": "Typed input", "body": "The same path as speech, without the mic." },
+      { "title": "Product lines", "body": "Green is added. Yellow needs the owner. Red is not in the list." },
+      { "title": "Running total", "body": "Added up on the device. Unconfirmed lines are left out." },
+      { "title": "WhatsApp", "body": "Appears once a line is added. Opens a filled-in chat." },
+      { "title": "Print", "body": "The browser print view, for 58 mm paper or A4." }
+    ]
+  },
+  "how": {
+    "eyebrow": "04 · How it works",
+    "title": "Simple for the Shopkeeper. Intelligent Under the Hood.",
+    "lede": "Follow one sentence from the counter to the parchi. Pick any stage.",
+    "stepsLabel": "Stages",
+    "play": "Play",
+    "pause": "Pause",
+    "disclaimer": "Illustrative walkthrough using sample catalogue prices. Live transcription and model output can vary.",
+    "steps": [
+      { "title": "The shopkeeper speaks", "tech": "Tap-to-record", "body": "One tap starts the mic and one tap stops it. A recording stops by itself after 28 seconds." },
+      { "title": "Speech becomes text", "tech": "Sarvam Saaras v4", "body": "The recording goes through the app's server to Sarvam, in code-mixed mode." },
+      { "title": "The order is interpreted", "tech": "Groq · Gemini optional", "body": "A model returns strict JSON, which the app validates before trusting. Groq is the default. The Gemini setting has not been tried against the live service." },
+      { "title": "Products are matched", "tech": "On-device catalogue", "body": "The model's suggestion is only a proposal. The app looks every phrase up in its own catalogue." },
+      { "title": "Quantities are checked", "tech": "Deterministic rules", "body": "Plain code asks the owner about several matches, low confidence, unclear or possibly missing numbers, and unusually large amounts." },
+      { "title": "The parchi is ready", "tech": "Print · WhatsApp", "body": "Only confirmed lines are totalled. The owner prints, or opens WhatsApp and taps Send." }
+    ],
+    "heard": "Spoken",
+    "transcript": "Transcript",
+    "parsed": "Parsed items (simplified)",
+    "matched": "Catalogue match",
+    "matches": [
+      { "phrase": "cheeni", "result": "Sugar · 1 kg · ₹45" },
+      { "phrase": "Maggi", "result": "Maggi · 70 g · ₹14" },
+      { "phrase": "Saffola", "result": "2 choices: Safola Gold or Safola Total" }
+    ],
+    "checks": "Safety checks",
+    "checkRows": [
+      { "item": "Sugar", "verdict": "Clear: add", "ok": true },
+      { "item": "Maggi × 2", "verdict": "Clear: add", "ok": true },
+      { "item": "Saffola", "verdict": "Ask: which one, then how many packs", "ok": false }
+    ],
+    "result": "After the owner picks Safola Gold and confirms 1 pack",
+    "parchi": {
+      "shop": "Mukesh Kirana",
+      "total": "Total",
+      "footer": "List prepared by the shop",
+      "lines": ["Sugar · 1 kg", "Maggi · 2 × 70 g", "Safola Gold · 1 × 2 l"]
+    }
+  },
+  "capabilities": {
+    "eyebrow": "05 · Capabilities",
+    "title": "Everything a Kirana Counter Needs.",
+    "lede": "Each card says plainly what works today and what is still to come.",
+    "items": [
+      { "icon": "mic", "status": "limited", "title": "Voice-first ordering", "body": "Record the list and get item cards. Transcription starts after you stop." },
+      { "icon": "globe", "status": "limited", "title": "Multilingual interface", "body": "11 screen languages. Translations are AI-written and not yet reviewed by native speakers." },
+      { "icon": "split", "status": "working", "title": "Separate speech and screen language", "body": "Read English while speaking Hindi, or any other pair." },
+      { "icon": "search", "status": "working", "title": "Catalogue matching", "body": "40 preloaded products with sample prices. An item that is not found gets a red card." },
+      { "icon": "tag", "status": "limited", "title": "Product aliases", "body": "Local names such as cheeni, sakhar and sarkarai. Regional aliases need native review." },
+      { "icon": "spark", "status": "working", "title": "Shop preference learning", "body": "Your last choice is suggested first next time. Marking a wrong item is remembered too." },
+      { "icon": "alert", "status": "working", "title": "Unclear quantity detection", "body": "When a number is unclear or unusual, the owner is asked before it counts." },
+      { "icon": "user", "status": "limited", "title": "Customer memory", "body": "Saved by phone number, with pehchaan for namesakes. Found by typed search, not by voice." },
+      { "icon": "check", "status": "limited", "title": "Packing checklist", "body": "Tick items while bagging. Ticks are lost if the page reloads." },
+      { "icon": "receipt", "status": "working", "title": "Parchi generation", "body": "Shop name, date, items and total, in the screen language." },
+      { "icon": "share", "status": "working", "title": "WhatsApp sharing", "body": "Opens WhatsApp with the parchi filled in. The owner sends it." },
+      { "icon": "printer", "status": "working", "title": "Browser printing", "body": "A print view for 58 mm thermal paper and A4." },
+      { "icon": "database", "status": "limited", "title": "Local-first data", "body": "Saved data lives in the browser. The app itself is not yet installable or usable offline." }
+    ],
+    "nextTitle": "Not built yet",
+    "next": ["Removing or changing items by voice", "Spoken questions and replies", "Live transcript while speaking", "Keeping open parchis after a reload", "Parchi history", "Adding new products", "Installable offline app (PWA)"]
+  },
+  "stack": {
+    "eyebrow": "06 · Technology",
+    "title": "Purpose-Built AI. Carefully Engineered Architecture.",
+    "lede": "What the repository actually runs on.",
+    "panel": "stack.overview",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "ai": "AI services",
+      "storage": "On-device storage"
+    },
+    "tech": {
+      "react": { "name": "React", "role": "Counter screen and this page" },
+      "vite": { "name": "Vite", "role": "Dev server and build" },
+      "typescript": { "name": "TypeScript", "role": "Strict mode" },
+      "css": { "name": "Plain CSS", "role": "No UI framework" },
+      "hono": { "name": "Hono", "role": "Local and Docker server" },
+      "vercel": { "name": "Vercel functions", "role": "Same API handlers when hosted" },
+      "docker": { "name": "Docker", "role": "Node 22 image, non-root" },
+      "compose": { "name": "Docker Compose", "role": "One-command run" },
+      "sarvam": { "name": "Sarvam Saaras v4", "role": "Speech-to-text" },
+      "groq": { "name": "Groq", "role": "Default parser: gpt-oss-120b" },
+      "gemini": { "name": "Google Gemini", "role": "Configurable, not yet verified live" },
+      "indexeddb": { "name": "IndexedDB", "role": "Browser database" },
+      "dexie": { "name": "Dexie", "role": "Typed access to IndexedDB" },
+      "vitest": { "name": "Vitest", "role": "Unit and screen tests" }
+    },
+    "marks": "Logos belong to their owners and identify the tools used. Services without a logo here are shown as text."
+  },
+  "architecture": {
+    "eyebrow": "07 · Architecture",
+    "title": "AI at the Counter. Your Shop's Data Stays Local.",
+    "lede": "The AI models run in the cloud. Matching, safety checks, totals and the parchi run on the phone.",
+    "legendDevice": "Runs on the device",
+    "legendNetwork": "Needs the internet",
+    "flowLabel": "Order pipeline, in order",
+    "nodes": [
+      { "title": "Voice input", "detail": "Browser mic", "network": false },
+      { "title": "Sarvam STT", "detail": "via the app server", "network": true },
+      { "title": "Transcribed text", "detail": "or typed text", "network": false },
+      { "title": "Groq / Gemini parser", "detail": "via the app server", "network": true },
+      { "title": "Catalogue matching", "detail": "Local lookup", "network": false },
+      { "title": "Quantity safety checks", "detail": "Plain code", "network": false },
+      { "title": "Structured order", "detail": "Owner confirms", "network": false },
+      { "title": "Parchi generation", "detail": "Local totals", "network": false },
+      { "title": "WhatsApp / Print", "detail": "WhatsApp needs internet", "network": true }
+    ],
+    "storeTitle": "Local storage layer",
+    "storeLede": "IndexedDB, through Dexie",
+    "store": [
+      { "title": "Product catalogue", "body": "Products, pack sizes and aliases" },
+      { "title": "Customer records", "body": "Name, phone and pehchaan" },
+      { "title": "Pricing", "body": "Sample prices that the shop must check" },
+      { "title": "Preferences and learning", "body": "Past choices and rejected matches" },
+      { "title": "Pick-list ticks", "body": "In memory only, with the open parchi. Not saved yet", "memory": true }
+    ],
+    "note": "The server holds the API keys and has no database. The parser prompt carries the built-in product names and aliases, not your customers or learned preferences."
+  },
+  "privacy": {
+    "eyebrow": "08 · Privacy",
+    "title": "Your Shop's Data Belongs to You.",
+    "lede": "The saved catalogue, customer list, prices and learning stay in this browser. Understanding speech needs the network, and we say exactly what crosses it.",
+    "localTitle": "Stays on the phone",
+    "local": ["Saved product catalogue and prices", "Saved customer list", "Learned choices and rejected matches", "Open parchis and packing ticks (lost on reload)"],
+    "boundary": "Network boundary",
+    "leavesTitle": "Leaves the phone",
+    "leaves": [
+      { "what": "The recording", "where": "to the app server, then Sarvam" },
+      { "what": "The spoken or typed order text", "where": "to the app server, then Groq or Gemini. It includes any name or number said in it" },
+      { "what": "The parchi, and a number if given", "where": "to WhatsApp, only when the owner opens it" }
+    ],
+    "notes": ["The app and its server do not store or log recordings, transcripts or request bodies. Each AI provider's own data policy still applies.", "Transcription and parsing do not work offline.", "There is no cloud backup. Clearing browser data erases what is saved."],
+    "deviceLabel": "Saved on this phone"
+  },
+  "engineering": {
+    "eyebrow": "09 · Engineering",
+    "title": "Built With Engineering Discipline, Not Just a Demo.",
+    "lede": "The parts that decide what lands on a parchi are plain, typed and tested code.",
+    "count": "1,100+",
+    "countLabel": "Vitest tests",
+    "countNote": "All passed in a local run on 30 November 2026. This is a recorded result, not a live status badge.",
+    "items": [
+      { "title": "Tests with parser changes", "body": "The project rule: every parser change comes with a test." },
+      { "title": "Typed parser results", "body": "Success or a named error code. Model replies are validated field by field." },
+      { "title": "Deterministic safety checks", "body": "The decision to ask the owner is made by rules, not by the model alone." },
+      { "title": "Swappable providers", "body": "Model and speech providers each sit behind one module." },
+      { "title": "Guard tests", "body": "Tests fail if keys reach the web app, or if the mic is used outside the speech module." },
+      { "title": "Docker Compose", "body": "One command builds and runs the app with a health check." }
+    ],
+    "terminalTitle": "verify locally",
+    "terminal": ["npm ci", "npm test", "npm run lint", "npm run build"]
+  },
+  "impact": {
+    "eyebrow": "10 · Impact",
+    "title": "Digitising the Everyday Economy, One Kirana at a Time.",
+    "lede": "These are the changes we are designing for. They have not yet been measured in shops.",
+    "items": [
+      { "key": "SPEED", "title": "Less manual writing", "body": "Say or type the list once. Cards and totals follow." },
+      { "key": "ACCURACY", "title": "Structured orders, checked quantities", "body": "Every line shows product, quantity and price, and doubtful ones wait for the owner." },
+      { "key": "INCLUSION", "title": "Familiar language", "body": "Speak the way the counter already speaks, and read in the language you prefer." },
+      { "key": "RECORD KEEPING", "title": "A parchi to keep or share", "body": "Print it or send it on WhatsApp. A saved history inside the app is still planned." }
+    ]
+  },
+  "roadmap": {
+    "eyebrow": "11 · Scale and roadmap",
+    "title": "A Small Change at the Counter. A Bigger Digital Future.",
+    "lede": "The design choices that let it grow, and what we plan to build next.",
+    "todayTitle": "In the design today",
+    "today": [
+      { "title": "On-device first", "body": "Shop data, lookup and totals stay on each phone." },
+      { "title": "Light per-shop infrastructure", "body": "One stateless server with no database. Speech and model calls still have a usage cost." },
+      { "title": "Provider-independent parsing", "body": "An OpenAI-compatible interface. Switching provider is a server setting." },
+      { "title": "Shop-specific learning", "body": "Each device learns its own shop's choices." },
+      { "title": "Containerised", "body": "The same build runs with Docker Compose." }
+    ],
+    "plannedTitle": "Roadmap",
+    "planned": ["Inventory management", "Repeat-order recommendations", "UPI integration", "Multi-device support", "Scalable catalogue onboarding"],
+    "hardening": "Before wider use, the API also needs login and rate limits."
+  },
+  "final": {
+    "title": "The Next Order Doesn't Need a Pen. Just a Voice.",
+    "lede": "Give every kirana shopkeeper the power to turn everyday conversations into smarter, faster and more accurate orders.",
+    "note": "A working prototype. Speed and accuracy gains have not been measured yet."
+  },
+  "footer": {
+    "line": "Built for Build for Bharat — Scaler × Wispr Flow.",
+    "github": "Source on GitHub",
+    "app": "Open the app",
+    "top": "Back to top"
+  }
+}
