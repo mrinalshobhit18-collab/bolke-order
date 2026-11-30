@@ -6,7 +6,7 @@
  * - Raise SEED_VERSION on every change.
  * - Never delete, rename or reuse an ID. Mark an item `retired` instead.
  */
-import { LANG_CODES, type LangCode } from '../../shared/languages'
+import { LANG_CODES, type LangCode } from '../../shared/languages.js'
 import type { SaleType, SeedProduct, Unit, Variant } from '../types'
 
 export const SEED_VERSION = 2

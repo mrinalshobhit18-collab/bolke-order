@@ -3,10 +3,10 @@
  * The speech key is read only in server functions. Neither the audio nor the
  * transcript is logged or stored: they can hold names and phone numbers.
  */
-import { AUDIO_TYPES, MAX_AUDIO_BYTES } from '../src/speech/contract'
+import { AUDIO_TYPES, MAX_AUDIO_BYTES } from '../src/speech/contract.js'
 import type { SpeechApiErrorCode } from '../src/speech/contract'
-import { LANG_CODES } from '../src/shared/languages'
-import { resolveStt, transcribe } from './_stt'
+import { LANG_CODES } from '../src/shared/languages.js'
+import { resolveStt, transcribe } from './_stt.js'
 
 const STATUS: Record<SpeechApiErrorCode, number> = {
   bad_request: 400,

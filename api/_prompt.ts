@@ -1,8 +1,8 @@
 /** The instructions sent to the model. This is not UI text. */
-import { normalizeText } from '../src/catalogue/normalize'
-import { SEED_PRODUCTS } from '../src/catalogue/seed/products'
-import { REMOVAL_REASONS } from '../src/catalogue/types'
-import { INTENTS, WIRE_UNITS, YES_NO } from '../src/parser/contract'
+import { normalizeText } from '../src/catalogue/normalize.js'
+import { SEED_PRODUCTS } from '../src/catalogue/seed/products.js'
+import { REMOVAL_REASONS } from '../src/catalogue/types.js'
+import { INTENTS, WIRE_UNITS, YES_NO } from '../src/parser/contract.js'
 import type { WireItem, WireResponse } from '../src/parser/contract'
 import type { LangCode } from '../src/shared/languages'
 import type { Message } from './_llm'

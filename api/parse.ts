@@ -3,11 +3,11 @@
  * only in server functions. Request bodies are never logged: they can hold
  * customer names and phone numbers.
  */
-import { MAX_TEXT_LENGTH } from '../src/parser/contract'
+import { MAX_TEXT_LENGTH } from '../src/parser/contract.js'
 import type { ApiErrorCode, ParseRequest } from '../src/parser/contract'
-import { LANG_CODES } from '../src/shared/languages'
-import { complete, resolveProvider } from './_llm'
-import { RESPONSE_SCHEMA, buildMessages } from './_prompt'
+import { LANG_CODES } from '../src/shared/languages.js'
+import { complete, resolveProvider } from './_llm.js'
+import { RESPONSE_SCHEMA, buildMessages } from './_prompt.js'
 
 const STATUS: Record<ApiErrorCode, number> = {
   bad_request: 400,
